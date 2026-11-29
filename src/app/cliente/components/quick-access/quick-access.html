@@ -1,0 +1,17 @@
+<section class="quick-access-section" aria-label="Accesos rápidos EMMA Perú">
+  <div class="quick-access-container">
+    <div class="quick-access-grid">
+      @for (item of items(); track item.id) {
+        <a [routerLink]="item.route" class="quick-card">
+          <div class="quick-card-media">
+            <img [src]="item.image" [alt]="item.alt" loading="lazy" />
+            <div class="media-sheen"></div>
+          </div>
+          <div class="quick-card-body">
+            <h3 class="quick-card-title">{{ item.title }}</h3>
+          </div>
+        </a>
+      }
+    </div>
+  </div>
+</section>

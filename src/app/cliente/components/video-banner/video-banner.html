@@ -1,0 +1,70 @@
+<!-- ==========================================================================
+     SECCIÓN: VIDEO BANNER (HOME) — VIDEO DE FONDO MUDO + REPRODUCTOR MODAL
+     Archivo: src/app/cliente/components/video-banner/video-banner.html
+     ========================================================================== -->
+<section class="video-banner-section" aria-labelledby="video-banner-title">
+  <!-- Video ambiental de fondo (100% silenciado) -->
+  <video
+    #bgVideoRef
+    class="banner-bg-video"
+    [src]="videoSrc"
+    [poster]="posterSrc"
+    [muted]="true"
+    autoplay
+    muted
+    loop
+    playsinline
+  ></video>
+
+  <div class="banner-overlay"></div>
+
+  <!-- Contenido central y botón Play -->
+  <div class="banner-content">
+    <span class="banner-badge">EXPERIENCIA EMMA</span>
+
+    <button
+      type="button"
+      class="play-trigger"
+      (click)="openVideoModal()"
+      aria-label="Reproducir video oficial EMMA Perú"
+    >
+      <span class="play-ring"></span>
+      <span class="play-circle">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M8 5.5v13l11-6.5-11-6.5z" />
+        </svg>
+      </span>
+    </button>
+
+    <h2 id="video-banner-title" class="banner-title">
+      Sonido de Competencia <span>al Más Alto Nivel</span>
+    </h2>
+    <p class="banner-subtitle">
+      Descubre la precisión acústica, ingeniería de instalación y pasión que definen cada evento oficial de EMMA Perú.
+    </p>
+  </div>
+
+  <!-- Modal de reproducción con audio y controles al hacer clic -->
+  @if (isPlayingModal()) {
+    <div class="video-modal-backdrop" (click)="closeVideoModal()" role="dialog" aria-modal="true">
+      <div class="video-modal-box" (click)="$event.stopPropagation()">
+        <button
+          type="button"
+          class="modal-close-btn"
+          (click)="closeVideoModal()"
+          aria-label="Cerrar reproductor"
+        >
+          ✕
+        </button>
+        <video
+          class="modal-player"
+          [src]="videoSrc"
+          [poster]="posterSrc"
+          controls
+          autoplay
+          playsinline
+        ></video>
+      </div>
+    </div>
+  }
+</section>

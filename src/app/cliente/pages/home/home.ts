@@ -75,7 +75,7 @@ export class Home {
       address: ['Av Patria # 3120-A', 'Col. Villa Vicente Guerrero', 'Guadalajara, Jalisco 44987, Mexico'],
       workPhone: '5213316102872',
       email: 'admin@emmamx.com',
-      websiteUrl: 'https://emmanet.info',
+      websiteUrl: 'https://www.emmanet.info/emma-mexico/',
       websiteLabel: 'Red EMMA México',
     },
   ];

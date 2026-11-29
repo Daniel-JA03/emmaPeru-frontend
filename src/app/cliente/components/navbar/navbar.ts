@@ -19,7 +19,6 @@ export class Navbar {
   activeDropdown = signal<string | null>(null);
 
   menuItems: MenuItem[] = [
-    { label: 'Hogar', route: '/' },
     {
       label: 'Acerca de EMMAPERU',
       children: [

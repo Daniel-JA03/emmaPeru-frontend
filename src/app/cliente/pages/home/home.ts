@@ -4,12 +4,13 @@ import { Hero } from '../../components/hero/hero';
 import { NewsCard, NewsItem } from '../../components/news-card/news-card';
 import { CollaboratorCard, CollaboratorItem } from '../../components/collaborator-card/collaborator-card';
 import { SponsorMarca } from '../../components/sponsor-marca/sponsor-marca';
+import { ImpressionsSection } from '../../components/impressions-section/impressions-section';
 
 
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [RouterLink, Hero, NewsCard, CollaboratorCard, SponsorMarca],
+imports: [RouterLink, Hero, NewsCard, CollaboratorCard, SponsorMarca, ImpressionsSection],
   templateUrl: './home.html',
   styleUrl: './home.scss',
 })

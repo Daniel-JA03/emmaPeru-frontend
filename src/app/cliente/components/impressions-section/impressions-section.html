@@ -1,0 +1,51 @@
+<section class="impressions-section" aria-labelledby="impressions-heading">
+  <div class="impressions-overlay"></div>
+
+  <div class="impressions-container">
+    <header class="impressions-header">
+      <span class="section-badge">GALERÍA OFICIAL</span>
+      <h2 id="impressions-heading" class="section-title">
+        EMMA <span>Impressions</span>
+      </h2>
+    </header>
+
+    <div class="impressions-strip">
+      @for (item of impressions(); track item.id) {
+        <button
+          type="button"
+          class="impression-tile"
+          (click)="openLightbox(item)"
+          [attr.aria-label]="'Ver imagen: ' + item.alt"
+        >
+          <img [src]="item.src" [alt]="item.alt" loading="lazy" />
+          <div class="tile-hover">
+            <span class="tile-event">{{ item.event }}</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="7" />
+              <path d="M21 21l-4.35-4.35M11 8v6M8 11h6" stroke-linecap="round" />
+            </svg>
+          </div>
+        </button>
+      }
+    </div>
+
+    <div class="impressions-actions">
+      <a routerLink="/impressions" class="btn-more">VER MÁS</a>
+    </div>
+  </div>
+
+  @if (selectedPhoto(); as photo) {
+    <div class="lightbox-backdrop" (click)="closeLightbox()" role="dialog" aria-modal="true">
+      <div class="lightbox-card" (click)="$event.stopPropagation()">
+        <button type="button" class="lightbox-close" (click)="closeLightbox()" aria-label="Cerrar">
+          ✕
+        </button>
+        <img [src]="photo.src" [alt]="photo.alt" />
+        <div class="lightbox-info">
+          <span class="lightbox-tag">{{ photo.event }}</span>
+          <p>{{ photo.caption }}</p>
+        </div>
+      </div>
+    </div>
+  }
+</section>

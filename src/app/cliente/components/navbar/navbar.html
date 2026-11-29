@@ -12,7 +12,6 @@
           <a
             [routerLink]="item.route"
             routerLinkActive="active"
-            [routerLinkActiveOptions]="{ exact: item.route === '/' }"
             (click)="closeMenus()"
           >
             {{ item.label }}
@@ -24,8 +23,10 @@
             (click)="toggleDropdown(item.label)"
             [class.active-parent]="activeDropdown() === item.label"
           >
-            {{ item.label }}
-            <span class="arrow">▾</span>
+            <span>{{ item.label }}</span>
+            <svg class="arrow-icon" width="12" height="12" viewBox="0 0 12 12" fill="none">
+              <path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
           </button>
 
           <ul class="dropdown-menu" [class.show]="activeDropdown() === item.label">

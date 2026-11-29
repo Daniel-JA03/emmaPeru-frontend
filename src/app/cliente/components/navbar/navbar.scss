@@ -1,3 +1,6 @@
+$atf-blue: #0067a5;
+$emma-red: #d91b24;
+
 .nav-links {
   ul {
     list-style: none;
@@ -5,7 +8,7 @@
     padding: 0;
     display: flex;
     align-items: center;
-    gap: 0.4rem;
+    gap: 1.75rem;
   }
 
   .nav-item {
@@ -13,60 +16,82 @@
 
     > a,
     .dropdown-trigger {
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      gap: 0.35rem;
-      padding: 0.6rem 0.85rem;
-      color: #27272a;
-      text-decoration: none;
-      font-size: 0.9rem;
-      font-weight: 600;
+      gap: 0.45rem;
+      padding: 0.65rem 0.15rem;
       background: transparent;
       border: none;
+      color: #e4e4e7;
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
       cursor: pointer;
-      border-radius: 4px;
-      transition: all 0.2s ease;
+      white-space: nowrap;
+      transition: color 0.18s ease;
 
+      .arrow-icon {
+        stroke-width: 1.25;
+        opacity: 0.9;
+      }
+
+      /* Mismo azul #0076b6 que el selector de Audiotec Fischer */
       &:hover,
+      &.active-parent,
       &.active {
-        color: #d91b24;
-        background-color: rgba(217, 27, 36, 0.08);
+        color: $atf-blue;
       }
+    }
 
-      &.active {
-        border-bottom: 2px solid #d91b24;
-      }
+    &:hover > .dropdown-trigger,
+    &:hover > a {
+      color: $atf-blue;
     }
   }
 
+  /* Submenú blanco limpio estilo Audiotec Fischer */
   .dropdown-menu {
     display: none;
     position: absolute;
-    top: 100%;
-    left: 0;
-    min-width: 240px;
+    top: calc(100% + 0.85rem);
+    left: -0.75rem;
+    min-width: 280px;
     background-color: #ffffff;
-    border: 1px solid #e4e4e7;
-    border-top: 2px solid #d91b24;
-    border-radius: 0 0 6px 6px;
-    padding: 0.4rem 0;
+    padding: 1rem;
     flex-direction: column;
     align-items: stretch;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+    gap: 0.2rem;
+    border-radius: 0;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
     z-index: 1001;
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: -1rem;
+      left: 0;
+      right: 0;
+      height: 1rem;
+    }
 
     li a {
       display: block;
-      padding: 0.65rem 1rem;
-      color: #3f3f46;
+      padding: 0.72rem 1rem;
+      color: #52525b;
       text-decoration: none;
-      font-size: 0.88rem;
-      font-weight: 500;
-      transition: background 0.2s, color 0.2s;
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-transform: none;
+      letter-spacing: 0;
+      border-radius: 0;
+      transition: background-color 0.15s ease, color 0.15s ease;
 
+      /* Mismo azul #0076b6 exacto al pasar el cursor o estar activo */
       &:hover,
       &.active {
-        background-color: #d91b24;
+        background-color: $atf-blue;
         color: #ffffff;
       }
     }
@@ -83,16 +108,16 @@
   display: none;
   flex-direction: column;
   gap: 5px;
-  background: none;
-  border: none;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 4px;
   cursor: pointer;
-  padding: 0.4rem;
+  padding: 0.55rem 0.65rem;
 
   span {
-    width: 26px;
-    height: 3px;
-    background-color: #18181b;
-    border-radius: 2px;
+    width: 24px;
+    height: 2px;
+    background-color: #ffffff;
   }
 }
 
@@ -107,10 +132,10 @@
     top: 100%;
     left: 0;
     width: 100%;
-    background-color: #ffffff;
-    border-bottom: 2px solid #d91b24;
-    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
-    padding: 1rem;
+    background-color: #333333;
+    border-bottom: 3px solid $emma-red;
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.35);
+    padding: 1rem 1.5rem;
     z-index: 1000;
 
     &.open {
@@ -120,15 +145,26 @@
     ul {
       flex-direction: column;
       align-items: stretch;
+      gap: 0.4rem;
+    }
+
+    .nav-item > a,
+    .nav-item .dropdown-trigger {
+      justify-content: space-between;
+      width: 100%;
+      padding: 0.75rem 0;
     }
 
     .dropdown-menu {
       position: static;
       box-shadow: none;
-      border: none;
-      background-color: #f4f4f5;
-      border-radius: 4px;
-      padding-left: 1rem;
+      margin-top: 0.25rem;
+      margin-bottom: 0.5rem;
+      padding: 0.5rem;
+
+      &::before {
+        display: none;
+      }
 
       &.show {
         display: flex;

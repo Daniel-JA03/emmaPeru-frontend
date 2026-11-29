@@ -21,7 +21,7 @@ interface Target {
 })
 export class AboutUs {
   // Propiedad para pasar la URL actual al componente hijo
-  currentUrl = window.location.href; 
+  currentUrl = window.location.href;
 
   pageTitle = "ACERCA DE EMMA";
 
@@ -33,7 +33,7 @@ export class AboutUs {
       'Lorem ipsum dolor sit amet consectetur adipisicing elit. Nemo, vel.',
     ],
   };
-    
+
   benefits: Benefit[] = [
     {
       id: 1,
@@ -104,7 +104,6 @@ export class AboutUs {
       // Imagen predeterminada
       imgElement.src = '/images/default.jpg';
     }
-  
+
 }
 
- 

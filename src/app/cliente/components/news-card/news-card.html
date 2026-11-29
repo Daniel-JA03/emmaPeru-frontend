@@ -4,10 +4,10 @@
   </a>
 
   <div class="card-body">
-    <div class="meta-line">
+                <div class="meta-line">
       @if (news().region) {
         <a [routerLink]="news().categoryRoute || news().route" class="meta-link">{{ news().region }}</a>
-        <span class="separator">/</span>
+        <span class="separator" aria-hidden="true"></span>
       }
       <a [routerLink]="news().categoryRoute || news().route" class="meta-link">{{ news().category }}</a>
     </div>

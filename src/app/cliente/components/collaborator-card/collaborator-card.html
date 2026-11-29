@@ -5,30 +5,250 @@
   class="collaborator-card"
   [title]="'Visitar web oficial de ' + collaborator().name"
 >
-  <div class="card-top">
-    <span class="external-badge">Sitio Oficial</span>
-  </div>
-
-  <!-- LOGO OFICIAL EMMA CENTRADO SOBRE CAJA BLANCA -->
   <div class="emma-logo-box">
-    <svg viewBox="0 0 240 82" xmlns="http://w3.org" class="emma-svg">
-      <polygon points="24,10 27,18 35,18 28,23 31,31 24,26 17,31 20,23 13,18 21,18" fill="#FACC15" />
-      <polygon points="15,32 18,40 26,40 19,45 22,53 15,48 8,53 11,45 4,40 12,40" fill="#FACC15" />
-      <polygon points="24,54 27,62 35,62 28,67 31,75 24,70 17,75 20,67 13,62 21,62" fill="#FACC15" />
+    @switch (collaborator().countryLabel.toLowerCase()) {
 
-      <text x="42" y="42" fill="#0F177A" font-family="Arial Black, Impact, sans-serif" font-weight="900" font-size="34" letter-spacing="1">
-        EMMA
-      </text>
-      <text x="43" y="54" fill="#1E293B" font-family="Arial, sans-serif" font-style="italic" font-weight="700" font-size="9.5">
-        european mobile media association
-      </text>
-      <text x="216" y="70" text-anchor="end" fill="#0F177A" font-family="Arial Black, sans-serif" font-weight="900" font-size="13.5">
-        {{ collaborator().countryLabel }}
-      </text>
-    </svg>
-  </div>
+           <!-- 1. EMMA SPAIN (misma escala visual que Brasil y México, 100% negro y estilo SPAIN intacto) -->
+      @case ('spain') {
+        <svg viewBox="0 0 675 210" xmlns="http://w3.org" class="emma-svg" role="img" aria-label="EMMA Spain">
+          <defs>
+            <polygon
+              id="spain-star"
+              points="0,-50 13.5,-16.5 48.5,-15.5 21.5,7.5 30.5,41.5 0,21.5 -30.5,41.5 -21.5,7.5 -48.5,-15.5 -13.5,-16.5"
+            />
+          </defs>
 
-  <div class="card-footer">
-    <span class="visit-link">{{ collaborator().websiteLabel }}</span>
+          <!-- Centrado horizontalmente para igualar el ancho visual de Brasil y México -->
+          <g transform="translate(38, 0)">
+            <!-- 3 estrellas negras en arco curvo (misma escala que Brasil/México) -->
+            <g fill="#000000">
+              <use href="#spain-star" transform="translate(88, 38) rotate(36) scale(0.55)" />
+              <use href="#spain-star" transform="translate(58, 88) rotate(26) scale(0.65)" />
+              <use href="#spain-star" transform="translate(40, 154) rotate(8) scale(0.81)" />
+            </g>
+
+            <!-- Texto EMMA negro (misma altura que Brasil/México, termina en x=512) -->
+            <g transform="translate(118, 126) scale(1.26, 1)">
+              <text
+                x="0"
+                y="0"
+                font-family="'Arial Black', 'Montserrat', Impact, sans-serif"
+                font-weight="900"
+                font-size="94"
+                fill="#000000"
+                letter-spacing="-2"
+              >
+                EMMA
+              </text>
+            </g>
+
+        <!-- Subtítulo idéntico en tipografía y espaciado al de Brasil, pero en negro -->
+            <text
+              x="126"
+              y="153"
+              textLength="390"
+              lengthAdjust="spacingAndGlyphs"
+              font-family="'Segoe UI', Arial, sans-serif"
+              font-weight="700"
+              font-size="27"
+              fill="#000000"
+            >
+              european mobile media association
+            </text>
+
+            <!-- SPAIN (estilo exacto intacto, escalado proporcionalmente y al ras con x=512) -->
+            <g
+              transform="translate(358, 166) scale(0.86)"
+              fill="none"
+              stroke="#000000"
+              stroke-width="6.2"
+              stroke-linecap="butt"
+              stroke-linejoin="round"
+            >
+              <!-- S -->
+              <path d="M 33,4 H 8 Q 3,4 3,8.5 V 10 Q 3,13.5 8,13.5 H 27 Q 32,13.5 32,17.5 V 19 Q 32,23 27,23 H 2" />
+              <!-- P -->
+              <path d="M 46,25 V 4 H 71 Q 76,4 76,9 V 10.5 Q 76,15 71,15 H 46" />
+              <!-- A con patas planas bien asentadas sobre la base -->
+              <path
+                fill="#000000"
+                stroke="none"
+                d="M 83,25 L 96,1 H 110 L 123,25 H 116 L 112.5,19 H 93.5 L 90,25 Z M 96,14.5 H 110 L 103,5.5 Z"
+              />
+              <!-- I -->
+              <path d="M 132,2 V 25" />
+              <!-- N -->
+              <path d="M 147,25 V 4 H 150 L 175,23 H 178 V 2" />
+            </g>
+          </g>
+        </svg>
+      }
+
+
+
+
+            <!-- 2. EMMA BRASIL (bandera encajada al ras de la pata de la A y misma altura que EMMA) -->
+      @case ('brasil') {
+        <svg viewBox="0 0 675 210" xmlns="http://w3.org" class="emma-svg" role="img" aria-label="EMMA Brasil">
+          <defs>
+            <polygon
+              id="brasil-star"
+              points="0,-50 13.5,-16.5 48.5,-15.5 21.5,7.5 30.5,41.5 0,21.5 -30.5,41.5 -21.5,7.5 -48.5,-15.5 -13.5,-16.5"
+            />
+            <!-- Clip trapezoidal: lado izquierdo inclinado paralelo a la pata derecha de la A -->
+            <clipPath id="brasil-flag-clip">
+              <polygon points="0,0 112,0 112,67 28,67" />
+            </clipPath>
+          </defs>
+
+          <!-- 3 estrellas amarillas en arco izquierdo -->
+          <g fill="#facc15">
+            <use href="#brasil-star" transform="translate(88, 38) rotate(36) scale(0.55)" />
+            <use href="#brasil-star" transform="translate(58, 88) rotate(26) scale(0.65)" />
+            <use href="#brasil-star" transform="translate(40, 154) rotate(8) scale(0.81)" />
+          </g>
+
+          <!-- Texto EMMA azul marino ancho (altura visual y=67 hasta y=134) -->
+          <g transform="translate(118, 134) scale(1.26, 1)">
+            <text
+              x="0"
+              y="0"
+              font-family="'Arial Black', 'Montserrat', Impact, sans-serif"
+              font-weight="900"
+              font-size="94"
+              fill="#0a165e"
+              letter-spacing="-2"
+            >
+              EMMA
+            </text>
+          </g>
+          <!-- Texto BRASIL arriba de la bandera -->
+          <g transform="translate(555, 60) scale(1.12, 0.86)">
+            <text
+              x="0"
+              y="0"
+              text-anchor="middle"
+              font-family="'Arial Black', Impact, sans-serif"
+              font-weight="900"
+              font-size="22"
+              fill="#0a165e"
+              stroke="#0a165e"
+              stroke-width="1"
+              letter-spacing="1"
+            >
+              BRASIL
+            </text>
+          </g>
+
+
+          <!-- Bandera de Brasil misma altura que EMMA (67px) y pegada al lado de la A -->
+          <g transform="translate(500, 67)" clip-path="url(#brasil-flag-clip)">
+            <rect width="112" height="67" fill="#009c3b" />
+            <polygon points="64,6 106,33.5 64,61 22,33.5" fill="#ffdf00" />
+            <circle cx="64" cy="33.5" r="17" fill="#002776" />
+            <path d="M 48,30 Q 64,25 80,36" fill="none" stroke="#ffffff" stroke-width="2.8" />
+          </g>
+
+          <!-- Subtítulo alineado al ras desde E hasta el borde derecho de la bandera (120 + 518 = 638) -->
+          <text
+            x="126"
+            y="160"
+            textLength="390"
+            lengthAdjust="spacingAndGlyphs"
+            font-family="'Segoe UI', Arial, sans-serif"
+            font-weight="700"
+            font-size="27"
+            fill="#0a165e"
+          >
+            european mobile media association
+          </text>
+        </svg>
+      }
+
+
+           <!-- 3. EMMA MEXICO (misma proporción que Brasil, con bandera rectangular entera de 3 franjas) -->
+      @default {
+        <svg viewBox="0 0 675 210" xmlns="http://w3.org" class="emma-svg" role="img" aria-label="EMMA México">
+          <defs>
+            <polygon
+              id="mexico-star"
+              points="0,-50 13.5,-16.5 48.5,-15.5 21.5,7.5 30.5,41.5 0,21.5 -30.5,41.5 -21.5,7.5 -48.5,-15.5 -13.5,-16.5"
+            />
+            <clipPath id="mexico-flag-clip">
+              <rect x="0" y="0" width="114" height="67" rx="1.5" />
+            </clipPath>
+          </defs>
+
+          <!-- 3 estrellas amarillas en arco izquierdo -->
+          <g fill="#facc15">
+            <use href="#mexico-star" transform="translate(88, 38) rotate(36) scale(0.55)" />
+            <use href="#mexico-star" transform="translate(58, 88) rotate(26) scale(0.65)" />
+            <use href="#mexico-star" transform="translate(40, 154) rotate(8) scale(0.81)" />
+          </g>
+
+          <!-- Texto EMMA azul marino ancho (misma altura visual y=67 hasta y=134) -->
+          <g transform="translate(118, 134) scale(1.26, 1)">
+            <text
+              x="0"
+              y="0"
+              font-family="'Arial Black', 'Montserrat', Impact, sans-serif"
+              font-weight="900"
+              font-size="94"
+              fill="#0a165e"
+              letter-spacing="-2"
+            >
+              EMMA
+            </text>
+          </g>
+
+          <!-- Texto MEXICO arriba de la bandera -->
+          <g transform="translate(573, 60) scale(1.12, 0.86)">
+            <text
+              x="0"
+              y="0"
+              text-anchor="middle"
+              font-family="'Arial Black', Impact, sans-serif"
+              font-weight="900"
+              font-size="22"
+              fill="#0a165e"
+              stroke="#0a165e"
+              stroke-width="1"
+              letter-spacing="1"
+            >
+              MEXICO
+            </text>
+          </g>
+
+          <!-- Bandera entera de México (3 franjas completas, sin recorte inclinado, misma altura que EMMA) -->
+          <g transform="translate(516, 67)" clip-path="url(#mexico-flag-clip)">
+            <rect x="0" y="0" width="38" height="67" fill="#006847" />
+            <rect x="38" y="0" width="38" height="67" fill="#ffffff" />
+            <rect x="76" y="0" width="38" height="67" fill="#ce1126" />
+            <!-- Escudo nacional estilizado en el centro -->
+            <path d="M 46.5,38.5 A 10.5,10.5 0 0,0 67.5,38.5" fill="none" stroke="#15803d" stroke-width="2" />
+            <ellipse cx="57" cy="38.5" rx="4.2" ry="2.8" fill="#16a34a" />
+            <path d="M 51.5,32.5 Q 57,25 62.5,32.5 L 59.8,37.5 L 54.2,37.5 Z" fill="#78350f" />
+            <path d="M 53,30.5 Q 50,28 48.5,30.5" fill="none" stroke="#15803d" stroke-width="1.5" />
+            <rect x="0.5" y="0.5" width="113" height="66" fill="none" stroke="#cbd5e1" stroke-width="1" />
+          </g>
+
+          <!-- Subtítulo alineado al ras exacto debajo de EMMA -->
+          <text
+            x="126"
+            y="160"
+            textLength="390"
+            lengthAdjust="spacingAndGlyphs"
+            font-family="'Segoe UI', Arial, sans-serif"
+            font-weight="700"
+            font-size="27"
+            fill="#0a165e"
+          >
+            european mobile media association
+          </text>
+        </svg>
+      }
+
+      }
+
   </div>
 </a>

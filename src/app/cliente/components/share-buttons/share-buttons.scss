@@ -1,8 +1,8 @@
+
 .share-block {
   margin-top: 40px;
   padding-top: 24px;
   border-top: 1px solid #e0e0e0;
-  // NO pongas display: none aquí
 
   .share-title {
     font-size: 1rem;
@@ -20,6 +20,7 @@
   .share-btn {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 8px;
     padding: 8px 16px;
     background: #fff;
@@ -30,16 +31,26 @@
     cursor: pointer;
     transition: all 0.2s ease;
 
-    svg {
-      width: 18px;
-      height: 18px;
+    // Bootstrap Icons
+    i {
+      font-size: 18px;
+      line-height: 1;
       color: #6c757d;
+      transition: color 0.2s ease;
     }
 
     &:hover {
       border-color: #1a3a8a;
       color: #1a3a8a;
-      svg { color: #1a3a8a; }
+
+      i {
+        color: #1a3a8a;
+      }
+    }
+
+    &:focus-visible {
+      outline: 2px solid #1a3a8a;
+      outline-offset: 3px;
     }
   }
 }

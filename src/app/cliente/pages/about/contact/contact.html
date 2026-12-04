@@ -1,1 +1,160 @@
-<p>contacto</p>
+<section class="contact-section">
+
+  <!-- ===== HEADER ===== -->
+  <header class="contact-header">
+    <h1>CONTACTO</h1>
+    <p class="header-subtitle">
+      ¿Tienes preguntas sobre EMMA, competiciones o membresías? Estamos aquí para ayudarte.
+    </p>
+  </header>
+
+  <div class="contact-container">
+
+    <!-- ===== COLUMNA IZQUIERDA ===== -->
+    <div class="contact-main">
+
+      <!-- Tarjeta única de EMMA Perú -->
+      <div class="offices-grid single-office">
+        @for (office of offices; track office.name) {
+          <article class="office-card">
+            <div class="office-header">
+              <div class="office-icon">
+                <i class="bi bi-building"></i>
+              </div>
+              <div>
+                <h3>{{ office.name }}</h3>
+                <span class="office-type">{{ office.type }}</span>
+              </div>
+            </div>
+
+            <div class="office-contact-person">
+              <i class="bi bi-person"></i>
+              <span>{{ office.contactPerson }}</span>
+            </div>
+
+            <ul class="office-details">
+              <li>
+                <i class="bi bi-geo-alt"></i>
+                <span>{{ office.address }}, {{ office.city }}</span>
+              </li>
+              @if (office.workPhone) {
+                <li>
+                  <i class="bi bi-telephone"></i>
+                  <a [href]="'tel:' + office.workPhone">{{ office.workPhone }}</a>
+                </li>
+              }
+              @if (office.cellPhone) {
+                <li>
+                  <i class="bi bi-phone"></i>
+                  <a [href]="'tel:' + office.cellPhone">{{ office.cellPhone }}</a>
+                </li>
+              }
+              <li>
+                <i class="bi bi-envelope"></i>
+                <a [href]="'mailto:' + office.email">{{ office.email }}</a>
+              </li>
+            </ul>
+          </article>
+        }
+      </div>
+
+      <!-- Formulario -->
+      <div class="contact-form-wrapper">
+        <h2>Envíanos un mensaje</h2>
+        <p class="form-description">
+          Completa el formulario y nuestro equipo te responderá en un plazo de 24-48 horas.
+        </p>
+
+        <form class="contact-form" (ngSubmit)="onFormSubmit()" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">Nombre completo *</label>
+              <input type="text" id="name" [(ngModel)]="formData().name" name="name" placeholder="Tu nombre" required />
+            </div>
+            <div class="form-group">
+              <label for="email">Correo electrónico *</label>
+              <input type="email" id="email" [(ngModel)]="formData().email" name="email" placeholder="tu@email.com" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="subject">Asunto</label>
+            <input type="text" id="subject" [(ngModel)]="formData().subject" name="subject" placeholder="¿En qué podemos ayudarte?" />
+          </div>
+
+          <div class="form-group">
+            <label for="message">Mensaje *</label>
+            <textarea id="message" [(ngModel)]="formData().message" name="message" rows="6" placeholder="Escribe tu mensaje aquí..." required></textarea>
+          </div>
+
+          <button type="submit" class="submit-btn" [disabled]="isSubmitting()">
+            @if (isSubmitting()) {
+              <i class="bi bi-hourglass-split"></i>
+              <span>Enviando...</span>
+            } @else {
+              <i class="bi bi-send"></i>
+              <span>Enviar mensaje</span>
+            }
+          </button>
+
+          @if (errorMessage()) {
+            <p class="form-message error"><i class="bi bi-exclamation-circle"></i> {{ errorMessage() }}</p>
+          }
+          @if (successMessage()) {
+            <p class="form-message success"><i class="bi bi-check-circle"></i> {{ successMessage() }}</p>
+          }
+        </form>
+      </div>
+
+    </div>
+
+    <!-- ===== SIDEBAR ===== -->
+    <aside class="contact-sidebar">
+      <div class="sidebar-card quick-contact">
+        <h3>Contacto rápido</h3>
+        <ul>
+          <li>
+            <i class="bi bi-envelope-fill"></i>
+            <div>
+              <span class="label">Email</span>
+              <a [href]="'mailto:' + generalEmail">{{ generalEmail }}</a>
+            </div>
+          </li>
+          <li>
+            <i class="bi bi-telephone-fill"></i>
+            <div>
+              <span class="label">Celular</span>
+              <a [href]="'tel:' + generalPhone">{{ generalPhone }}</a>
+            </div>
+          </li>
+          <li>
+            <i class="bi bi-clock"></i>
+            <div>
+              <span class="label">Horario</span>
+              <span>Lun - Vie: 9:00 - 18:00</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="sidebar-card social-card">
+        <h3>Síguenos</h3>
+        <p>Mantente al día con las últimas noticias y eventos.</p>
+        <div class="social-links">
+          <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+          <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+          <a href="#" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+        </div>
+      </div>
+    </aside>
+
+  </div>
+
+  <!-- SHARE BUTTONS -->
+  <app-share-buttons
+    shareTitle="Contacto - EMMA Perú"
+    [shareUrl]="currentUrl">
+  </app-share-buttons>
+
+</section>

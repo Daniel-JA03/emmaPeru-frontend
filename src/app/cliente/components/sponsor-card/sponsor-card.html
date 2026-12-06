@@ -1,1 +1,85 @@
-<p>sponsor-card works!</p>
+<article class="sponsor-card" (mouseenter)="isHovered.set(true)" (mouseleave)="isHovered.set(false)">
+
+  <!-- ===== COLUMNA IZQUIERDA: LOGO ===== -->
+  <div class="sponsor-logo-box">
+    <img
+      [src]="sponsor.logo"
+      [alt]="'Logo de ' + sponsor.name"
+      loading="lazy"
+      (error)="onImageError($event)"
+    />
+  </div>
+
+  <!-- ===== COLUMNA DERECHA: INFO ===== -->
+  <div class="sponsor-info">
+
+    <div class="sponsor-header">
+      <h3 class="sponsor-name">{{ sponsor.name }}</h3>
+      <span class="sponsor-badge" [class]="getCategoryClass(sponsor.category)">
+        {{ sponsor.category }}
+      </span>
+    </div>
+
+    <ul class="sponsor-details">
+      @if (sponsor.address) {
+        <li>
+          <i class="bi bi-geo-alt"></i>
+          <span>{{ sponsor.address }}</span>
+        </li>
+      }
+
+      @if (sponsor.phone) {
+        <li>
+          <i class="bi bi-telephone"></i>
+          <a [href]="'tel:' + sponsor.phone">{{ sponsor.phone }}</a>
+        </li>
+      }
+
+      @if (sponsor.email) {
+        <li>
+          <i class="bi bi-envelope"></i>
+          <a [href]="'mailto:' + sponsor.email">{{ sponsor.email }}</a>
+        </li>
+      }
+    </ul>
+
+    <!-- Redes sociales -->
+    <div class="sponsor-social">
+      @if (sponsor.social.website) {
+        <a
+          [href]="sponsor.social.website"
+          target="_blank"
+          rel="noopener noreferrer"
+          title="Sitio web"
+          aria-label="Sitio web de {{ sponsor.name }}"
+        >
+          <i class="bi bi-globe"></i>
+        </a>
+      }
+      @if (sponsor.social.instagram) {
+        <a
+          [href]="sponsor.social.instagram"
+          target="_blank"
+          rel="noopener noreferrer"
+          title="Instagram"
+          aria-label="Instagram de {{ sponsor.name }}"
+        >
+          <i class="bi bi-instagram"></i>
+        </a>
+      }
+      @if (sponsor.social.facebook) {
+        <a
+          [href]="sponsor.social.facebook"
+          target="_blank"
+          rel="noopener noreferrer"
+          title="Facebook"
+          aria-label="Facebook de {{ sponsor.name }}"
+        >
+          <i class="bi bi-facebook"></i>
+        </a>
+      }
+    </div>
+
+  </div>
+
+</article>

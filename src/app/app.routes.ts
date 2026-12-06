@@ -4,6 +4,7 @@ import { Home } from './cliente/pages/home/home';
 import { AboutUs } from './cliente/pages/about/about-us/about-us';
 import { WhoIs } from './cliente/pages/about/who-is/who-is';
 import { Contact } from './cliente/pages/about/contact/contact';
+import { Sponsors } from './cliente/pages/sponsors/sponsors';
 
 export const routes: Routes = [
   {
@@ -23,7 +24,9 @@ export const routes: Routes = [
           { path: 'quien-es', component: WhoIs },
           { path: 'contacto', component: Contact }
         ]
-      }
+      },
+
+      { path: 'sponsors', component: Sponsors }
       
     ],
   },

@@ -63,22 +63,11 @@
     </div>
 
     <!-- Sponsors / Partners -->
-    <div class="sponsors-block">
-      <h3>Nuestros Patrocinadores y Socios</h3>
-      <div class="sponsors-grid">
-        @for (sponsor of sponsors; track sponsor) {
-          <div class="sponsor-item">
-            <img
-              [src]="'/images/sponsors/' + sponsor.toLowerCase().replace(/ /g, '-') + '.png'"
-              [alt]="sponsor"
-              [title]="sponsor"
-              loading="lazy"
-              (error)="onImageError($event)"
-            />
-          </div>
-        }
-      </div>
-    </div>
+    <app-sponsors-caruosel
+      [sponsors]="sponsors"
+      title="Nuestros Patrocinadores y Socios"
+      [speed]="45">
+    </app-sponsors-caruosel>
 
     <!-- ✅ COMPONENTE REUTILIZABLE AL FINAL -->
     <app-share-buttons 

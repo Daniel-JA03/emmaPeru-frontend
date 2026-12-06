@@ -1,0 +1,34 @@
+<div class="sponsors-carousel-wrapper">
+  <h3 class="carousel-title">{{ title }}</h3>
+
+  <div
+    class="carousel-viewport"
+    (mouseenter)="pause()"
+    (mouseleave)="resume()"
+  >
+    <!-- Máscara de fade en los bordes -->
+    <div class="carousel-fade carousel-fade-left"></div>
+    <div class="carousel-fade carousel-fade-right"></div>
+
+    <!-- Pista animada -->
+    <div
+      class="carousel-track"
+      [class.paused]="isPaused()"
+      [style.--duration]="speed + 's'"
+    >
+      @for (sponsor of extendedList(); track sponsor.name + $index) {
+        <div class="sponsor-slide">
+          <div class="sponsor-logo">
+            <img
+              [src]="sponsor.image"
+              [alt]="sponsor.name"
+              [title]="sponsor.name"
+              loading="lazy"
+              (error)="onImageError($event)"
+            />
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</div>

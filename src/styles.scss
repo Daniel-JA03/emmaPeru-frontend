@@ -130,3 +130,55 @@ body {
     text-shadow: none !important;
   }
 }
+
+
+/* ===== IMPRESIÓN: SPONSORS ===== */
+@media print {
+
+  /* Tarjeta del sponsor */
+  body.printing-section #sponsors-print app-sponsor-card,
+  body.printing-section #sponsors-print app-sponsor-card * {
+    color: #222222 !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  /* Eliminar fondos oscuros */
+  body.printing-section #sponsors-print app-sponsor-card,
+  body.printing-section #sponsors-print app-sponsor-card * {
+    background-color: transparent !important;
+    background-image: none !important;
+  }
+
+  /* Apariencia clara de las tarjetas */
+  body.printing-section #sponsors-print app-sponsor-card {
+    display: block;
+    background: #ffffff !important;
+    border: 1px solid #dddddd !important;
+    border-radius: 10px;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  /* Imágenes y logos */
+  body.printing-section #sponsors-print app-sponsor-card img {
+    max-width: 100% !important;
+    height: auto !important;
+    object-fit: contain !important;
+  }
+
+  /* Iconos Bootstrap */
+  body.printing-section #sponsors-print app-sponsor-card .bi {
+    font-family: "bootstrap-icons" !important;
+    font-style: normal !important;
+    color: #168fc4 !important;
+    display: inline-block !important;
+    visibility: visible !important;
+  }
+
+  /* Enlaces */
+  body.printing-section #sponsors-print app-sponsor-card a {
+    color: #333333 !important;
+    text-decoration: none !important;
+  }
+}

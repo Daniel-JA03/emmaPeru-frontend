@@ -1,79 +1,91 @@
-<!-- ✅ SOLO UNA SECCIÓN PRINCIPAL CON LA CLASE printable-area -->
+<!-- ✅ SECCIÓN PRINCIPAL CON printable-area -->
 <section class="about-section printable-area">
-  
-  <!-- Page Header -->
-  <header class="about-header">
-    <h1>{{ pageTitle }}</h1>
-  </header>
 
-  <!-- Main Content -->
-  <div class="about-content">
-    
-    <!-- Basic Facts -->
-    <div class="facts-block">
-      <div class="facts-text">
-        <h2>{{ basicFacts.title }}</h2>
-        @for (paragraph of basicFacts.paragraphs; track $index) {
-          <p>{{ paragraph }}</p>
-        }
-      </div>
-      <div class="facts-logo">
-        <img src="/images/emma-logo.svg" alt="EMMA Logo" />
+  <!-- ===== HEADER (patrón del home) ===== -->
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="section-tag">INSTITUCIONAL</span>
+        <h1>Acerca de <span class="highlight">EMMA</span></h1>
+        <p class="section-subtitle">
+          Conoce la historia, misión y valores de la asociación que impulsa
+          la cultura del audio automotriz a nivel mundial.
+        </p>
       </div>
     </div>
-
-    <!-- Benefits List -->
-    <div class="benefits-block">
-      <h3>Beneficios de EMMA:</h3>
-      <ol class="benefits-list">
-        @for (benefit of benefits; track benefit.id) {
-          <li>{{ benefit.title }}</li>
-        }
-      </ol>
-    </div>
-
-    <!-- Benefit Details -->
-    <div class="benefit-details">
-      @for (benefit of benefits; track benefit.id) {
-        <article class="benefit-detail">
-          <h3>{{ benefit.id }}. {{ benefit.title }}</h3>
-          <p>{{ benefit.description }}</p>
-        </article>
-      }
-    </div>
-
-    <!-- Targets -->
-    <div class="targets-block">
-      <p class="targets-intro">En resumen, los objetivos principales de EMMA son:</p>
-      <ul class="targets-list">
-        @for (target of targets; track target.letter) {
-          <li>
-            <strong>{{ target.letter }}.</strong> {{ target.text }}
-          </li>
-        }
-      </ul>
-    </div>
-
-    <!-- Contact -->
-    <div class="contact-block">
-      <p>
-        Para más información, contáctanos en 
-        <a [href]="'mailto:' + contactEmail">{{ contactEmail }}</a>
-      </p>
-    </div>
-
-    <!-- Sponsors / Partners -->
-    <app-sponsors-caruosel
-      [sponsors]="sponsors"
-      title="Nuestros Patrocinadores y Socios"
-      [speed]="45">
-    </app-sponsors-caruosel>
-
-    <!-- ✅ COMPONENTE REUTILIZABLE AL FINAL -->
-    <app-share-buttons 
-      shareTitle="Conoce más sobre EMMA - European Mobile Media Association"
-      [shareUrl]="currentUrl">
-    </app-share-buttons>
-
   </div>
+
+  <!-- ===== CONTENIDO (fondo blanco) ===== -->
+  <div class="about-body">
+    <div class="container">
+
+      <!-- Basic Facts -->
+      <div class="facts-block">
+        <div class="facts-text">
+          <h2>{{ basicFacts.title }}</h2>
+          @for (paragraph of basicFacts.paragraphs; track $index) {
+            <p>{{ paragraph }}</p>
+          }
+        </div>
+        <div class="facts-logo">
+          <img src="/images/emma-logo.svg" alt="EMMA Logo" class="emma-logo" />
+        </div>
+      </div>
+
+      <!-- Benefits List -->
+      <div class="benefits-block">
+        <h3>Beneficios de EMMA:</h3>
+        <ol class="benefits-list">
+          @for (benefit of benefits; track benefit.id) {
+            <li>{{ benefit.title }}</li>
+          }
+        </ol>
+      </div>
+
+      <!-- Benefit Details -->
+      <div class="benefit-details">
+        @for (benefit of benefits; track benefit.id) {
+          <article class="benefit-detail">
+            <h3>{{ benefit.id }}. {{ benefit.title }}</h3>
+            <p>{{ benefit.description }}</p>
+          </article>
+        }
+      </div>
+
+      <!-- Targets -->
+      <div class="targets-block">
+        <p class="targets-intro">En resumen, los objetivos principales de EMMA son:</p>
+        <ul class="targets-list">
+          @for (target of targets; track target.letter) {
+            <li>
+              <strong>{{ target.letter }}.</strong> {{ target.text }}
+            </li>
+          }
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div class="contact-block">
+        <p>
+          Para más información, contáctanos en
+          <a [href]="'mailto:' + contactEmail">{{ contactEmail }}</a>
+        </p>
+      </div>
+
+      <!-- Share Buttons (dentro del contenido blanco) -->
+      <app-share-buttons
+        shareTitle="Conoce más sobre EMMA - European Mobile Media Association"
+        [shareUrl]="currentUrl">
+      </app-share-buttons>
+
+    </div>
+  </div>
+
+  <!-- ===== SPONSORS (sección oscura, rompe el ancho del container) ===== -->
+  <app-sponsors-caruosel
+    [sponsors]="sponsors"
+    title="Nuestros Patrocinadores y Socios"
+    [speed]="45">
+  </app-sponsors-caruosel>
+
 </section>

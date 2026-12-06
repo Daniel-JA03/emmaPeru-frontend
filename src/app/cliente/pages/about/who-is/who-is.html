@@ -1,6 +1,6 @@
-<section class="who-is-section printable-area">
+<section id="who-is-print" class="who-is-section printable-area">
 
-  <!-- ===== HEADER (patrón del home) ===== -->
+  <!-- ===== HEADER ===== -->
   <div class="container">
     <header class="who-is-header">
       <span class="section-tag">EQUIPO</span>
@@ -22,7 +22,7 @@
     <!-- ===== GRID DE EQUIPO ===== -->
     <div class="team-grid">
       @for (member of team; track member.name) {
-        <article class="team-card">
+        <article class="team-card print-avoid-break">
 
           <!-- Foto -->
           <div class="member-photo">
@@ -71,9 +71,12 @@
 
     <!-- ===== SHARE BUTTONS ===== -->
     <app-share-buttons
+      class="no-print"
       shareTitle="Quiénes somos - EMMA Perú"
-      [shareUrl]="currentUrl">
+      [shareUrl]="currentUrl"
+      [printTargetId]="'who-is-print'">
     </app-share-buttons>
+
   </div>
 
 </section>

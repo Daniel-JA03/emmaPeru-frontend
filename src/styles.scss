@@ -1,4 +1,11 @@
+
+/* =====================================================
+   ESTILOS GLOBALES - EMMA PERÚ
+   ===================================================== */
+
 @use 'bootstrap-icons/font/bootstrap-icons' as *;
+
+/* ===== CONFIGURACIÓN GENERAL ===== */
 
 * {
   box-sizing: border-box;
@@ -12,3 +19,114 @@ body {
   font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
 }
 
+
+/* =====================================================
+   EMMA PERÚ - ESTILOS GLOBALES DE IMPRESIÓN
+   Estos estilos solo se aplican al imprimir.
+   No modifican la apariencia normal de la página.
+   ===================================================== */
+
+@media print {
+
+  /* Configuración de hoja */
+  @page {
+    size: A4 portrait;
+    margin: 15mm 14mm;
+  }
+
+  /* Fondo y configuración general */
+  html,
+  body {
+    width: 100% !important;
+    min-height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    color: #222222 !important;
+  }
+
+  /* Ocultar toda la página */
+  body.printing-section * {
+    visibility: hidden !important;
+  }
+
+  /* Mostrar únicamente la sección seleccionada */
+  body.printing-section .print-target,
+  body.printing-section .print-target * {
+    visibility: visible !important;
+  }
+
+  /* Ajustar el contenedor principal */
+  body.printing-section .print-target {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+
+    width: 100% !important;
+    max-width: none !important;
+    min-height: auto !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    background: #ffffff !important;
+    color: #222222 !important;
+
+    box-shadow: none !important;
+    border: none !important;
+    overflow: visible !important;
+  }
+
+  /* Elementos que nunca deben imprimirse */
+  .no-print {
+    display: none !important;
+    visibility: hidden !important;
+  }
+
+  /* Eliminar restricciones de contenedores */
+  body.printing-section .print-target,
+  body.printing-section .print-target * {
+    max-height: none;
+  }
+
+  /* Imágenes */
+  body.printing-section img {
+    max-width: 100% !important;
+    height: auto;
+    object-fit: contain;
+
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Mantener los colores e imágenes de marca */
+  body.printing-section .print-target {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Evitar cortes innecesarios en tarjetas */
+  body.printing-section .print-avoid-break {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  /* Mantener títulos junto a su contenido */
+  body.printing-section h1,
+  body.printing-section h2,
+  body.printing-section h3 {
+    break-after: avoid !important;
+    page-break-after: avoid !important;
+  }
+
+  /* Enlaces */
+  body.printing-section a {
+    color: inherit !important;
+    text-decoration: none !important;
+  }
+
+  /* Eliminar sombras y efectos innecesarios */
+  body.printing-section .print-target * {
+    text-shadow: none !important;
+  }
+}

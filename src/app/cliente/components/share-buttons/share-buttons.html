@@ -1,4 +1,5 @@
-<div class="share-block">
+
+<div class="share-block no-print">
   <div class="share-header">
     <span class="share-label">Compartir</span>
     <span class="share-line"></span>
@@ -6,22 +7,34 @@
 
   <div class="share-buttons">
 
-    <button class="share-btn share-btn--print" type="button" (click)="printSection()">
+    <button
+      class="share-btn share-btn--print"
+      type="button"
+      (click)="printSection()">
       <i class="bi bi-printer-fill"></i>
       <span>Imprimir</span>
     </button>
 
-    <button class="share-btn share-btn--facebook" type="button" (click)="shareFacebook()">
+    <button
+      class="share-btn share-btn--facebook"
+      type="button"
+      (click)="shareFacebook()">
       <i class="bi bi-facebook"></i>
       <span>Facebook</span>
     </button>
 
-    <button class="share-btn share-btn--linkedin" type="button" (click)="shareLinkedIn()">
+    <button
+      class="share-btn share-btn--linkedin"
+      type="button"
+      (click)="shareLinkedIn()">
       <i class="bi bi-linkedin"></i>
       <span>LinkedIn</span>
     </button>
 
-    <button class="share-btn share-btn--x" type="button" (click)="shareX()">
+    <button
+      class="share-btn share-btn--x"
+      type="button"
+      (click)="shareX()">
       <i class="bi bi-twitter-x"></i>
       <span>X</span>
     </button>

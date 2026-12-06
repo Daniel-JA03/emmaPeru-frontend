@@ -29,9 +29,9 @@ export class AboutUs {
   basicFacts = {
     title: 'Fechas y datos básicos sobre EMMA',
     paragraphs: [
-      'Lorem ipsum dolor sit amet consectetur adipisicing elit. Nemo, vel.',
-      'Lorem ipsum dolor sit amet consectetur adipisicing elit. Nemo, vel.',
-      'Lorem ipsum dolor sit amet consectetur adipisicing elit. Nemo, vel.',
+      'Lorem ipsum dolor sit amet consectetur adipisicing elit. Nemo, vel. Lorem ipsum dolor sit amet consectetur adipisicing elit. Nemo, vel. Lorem ipsum dolor sit amet consectetur adipisicing elit. Nemo, vel. Lorem ipsum dolor sit amet consectetur adipisicing elit. Nemo, vel. Lorem ipsum dolor sit amet consectetur adipisicing elit. Nemo, vel. Lorem ipsum dolor sit amet consectetur adipisicing elit. Nemo, vel.',
+      'Lorem ipsum dolor sit amet consectetur adipisicing elit. Nemo, vel. Lorem ipsum dolor sit amet consectetur adipisicing elit. Nemo, vel. Lorem ipsum dolor sit amet consectetur adipisicing elit. Nemo, vel. Lorem ipsum dolor sit amet consectetur adipisicing elit. Nemo, vel. Lorem ipsum dolor sit amet consectetur adipisicing elit. Nemo, vel. Lorem ipsum dolor sit amet consectetur adipisicing elit. Nemo, vel.',
+      'Lorem ipsum dolor sit amet consectetur adipisicing elit. Nemo, vel. Lorem ipsum dolor sit amet consectetur adipisicing elit. Nemo, vel. Lorem ipsum dolor sit amet consectetur adipisicing elit. Nemo, vel. Lorem ipsum dolor sit amet consectetur adipisicing elit. Nemo, vel. Lorem ipsum dolor sit amet consectetur adipisicing elit. Nemo, vel. Lorem ipsum dolor sit amet consectetur adipisicing elit. Nemo, vel.',
     ],
   };
 

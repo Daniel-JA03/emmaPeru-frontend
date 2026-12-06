@@ -1,56 +1,134 @@
+/* =====================================================
+   SHARE BUTTONS — Tema oscuro con identidad de marca
+   ===================================================== */
 
 .share-block {
-  margin-top: 40px;
-  padding-top: 24px;
-  border-top: 1px solid #e0e0e0;
+  margin-top: 2.5rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
 
-  .share-title {
+/* ===== HEADER CON LÍNEA DECORATIVA ===== */
+.share-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 1.25rem;
+
+  .share-label {
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: #38bdf8;
+    letter-spacing: 2.2px;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .share-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(
+      to right,
+      rgba(56, 189, 248, 0.4) 0%,
+      rgba(255, 255, 255, 0.05) 100%
+    );
+  }
+}
+
+/* ===== CONTENEDOR DE BOTONES ===== */
+.share-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* ===== BOTÓN BASE (glassmorphism oscuro) ===== */
+.share-btn {
+  --brand-color: #38bdf8;
+  --brand-glow: rgba(56, 189, 248, 0.35);
+
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 18px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 999px; /* 👈 pill completo */
+  color: #d4d4d8;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+
+  i {
     font-size: 1rem;
-    font-weight: 600;
-    color: #333;
-    margin-bottom: 16px;
+    line-height: 1;
+    color: var(--brand-color);
+    transition: transform 0.25s ease, color 0.25s ease;
+  }
+
+  span {
+    transition: color 0.2s ease;
+  }
+
+  /* Hover: se ilumina con el color de marca */
+  &:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: var(--brand-color);
+    color: #ffffff;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px var(--brand-glow);
+
+    i {
+      transform: scale(1.15);
+      color: #ffffff;
+    }
+  }
+
+  &:active {
+    transform: translateY(-1px);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--brand-color);
+    outline-offset: 3px;
+  }
+}
+
+/* ===== VARIANTES POR RED SOCIAL ===== */
+.share-btn--print {
+  --brand-color: #94a3b8;
+  --brand-glow: rgba(148, 163, 184, 0.3);
+}
+
+.share-btn--facebook {
+  --brand-color: #1877f2;
+  --brand-glow: rgba(24, 119, 242, 0.4);
+}
+
+.share-btn--linkedin {
+  --brand-color: #0a66c2;
+  --brand-glow: rgba(10, 102, 194, 0.4);
+}
+
+.share-btn--x {
+  --brand-color: #ffffff;
+  --brand-glow: rgba(255, 255, 255, 0.25);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 576px) {
+  .share-btn {
+    padding: 9px 14px;
+    font-size: 0.8rem;
+    gap: 8px;
   }
 
   .share-buttons {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-  }
-
-  .share-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
     gap: 8px;
-    padding: 8px 16px;
-    background: #fff;
-    border: 1px solid #d0d0d0;
-    border-radius: 6px;
-    font-size: 0.95rem;
-    color: #333;
-    cursor: pointer;
-    transition: all 0.2s ease;
-
-    // Bootstrap Icons
-    i {
-      font-size: 18px;
-      line-height: 1;
-      color: #6c757d;
-      transition: color 0.2s ease;
-    }
-
-    &:hover {
-      border-color: #1a3a8a;
-      color: #1a3a8a;
-
-      i {
-        color: #1a3a8a;
-      }
-    }
-
-    &:focus-visible {
-      outline: 2px solid #1a3a8a;
-      outline-offset: 3px;
-    }
   }
 }

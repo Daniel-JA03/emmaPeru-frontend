@@ -26,13 +26,13 @@
         </defs>
 
         <!-- Estrellas en arco curvo -->
-        <g fill="#facc15">
+<g fill="#ffffff">
           <use href="#emma-star" transform="translate(129, 49) rotate(37) scale(0.62)" />
           <use href="#emma-star" transform="translate(92, 105) rotate(30) scale(0.72)" />
           <use href="#emma-star" transform="translate(70, 180) rotate(8) scale(0.88)" />
         </g>
 
-        <!-- Texto principal "EMMA" (base en y=144) -->
+                <!-- Texto principal "EMMA" (base en y=144) -->
         <g transform="translate(162, 144) scale(1.18, 1)">
           <text
             x="0"
@@ -41,73 +41,81 @@
             font-weight="900"
             font-size="108"
             fill="#1e1b6b"
+            stroke="#ffffff"
+            stroke-width="2.90"
+            stroke-linejoin="round"
+            paint-order="stroke"
             letter-spacing="-2"
           >
             EMMA
           </text>
         </g>
 
-        <!-- "PERU" bajado a y=136 para que su sombra quede al ras exacto de la "A" -->
-        <g transform="translate(602, 136) scale(0.55) skewX(-11)">
-          <!-- Sombra negra desplazada -->
-          <text
-            x="-7"
-            y="8"
-            font-family="'Arial Black', Impact, sans-serif"
-            font-weight="900"
-            font-size="88"
-            fill="#09090b"
-            stroke="#09090b"
-            stroke-width="11"
-            stroke-linejoin="round"
-            letter-spacing="1"
-          >
-            PERU
-          </text>
 
-          <!-- Borde exterior suavizado -->
-          <text
-            x="0"
-            y="0"
-            font-family="'Arial Black', Impact, sans-serif"
-            font-weight="900"
-            font-size="88"
+                <!-- "PERU" trazado vectorial exacto (estilo geométrico grueso de tu imagen) -->
+        <g transform="translate(607, 98) scale(0.43) skewX(-11)">
+          <defs>
+            <g id="peru-letters">
+              <!-- Letra P -->
+              <path
+                fill-rule="evenodd"
+                d="M 0,0 H 54 C 76,0 90,12 90,32 C 90,52 76,64 54,64 H 32 V 100 H 0 Z M 32,22 V 42 H 50 C 57,42 61,38 61,32 C 61,26 57,22 50,22 Z"
+              />
+              <!-- Letra E -->
+              <path
+                d="M 102,0 H 184 V 22 H 134 V 39 H 178 V 60 H 134 V 78 H 186 V 100 H 102 Z"
+              />
+              <!-- Letra R (pierna recta geométrica y hueco D compacto) -->
+              <path
+                fill-rule="evenodd"
+                d="M 198,0 H 254 C 276,0 290,11 290,30 C 290,44 282,54 269,58 L 293,100 H 257 L 238,62 H 230 V 100 H 198 Z M 230,21 V 41 H 249 C 256,41 260,37 260,31 C 260,25 256,21 249,21 Z"
+              />
+              <!-- Letra U -->
+              <path
+                d="M 304,0 H 336 V 58 C 336,71 343,78 354,78 C 365,78 372,71 372,58 V 0 H 404 V 59 C 404,86 385,102 354,102 C 323,102 304,86 304,59 Z"
+              />
+            </g>
+          </defs>
+
+          <!-- 1. Contorno exterior blanco puro -->
+          <use
+            href="#peru-letters"
             fill="none"
-            stroke="#e2e8f0"
-            stroke-width="11"
-            stroke-linejoin="round"
-            letter-spacing="1"
-          >
-            PERU
-          </text>
+            stroke="#ffffff"
+            stroke-width="10"
+            stroke-linejoin="miter"
+            stroke-miterlimit="4"
+          />
 
-          <!-- Borde interior negro -->
-          <text
-            x="0"
-            y="0"
-            font-family="'Arial Black', Impact, sans-serif"
-            font-weight="900"
-            font-size="88"
+          <!-- 2. Contorno interior oscuro -->
+          <use
+            href="#peru-letters"
             fill="none"
-            stroke="#09090b"
-            stroke-width="6"
-            stroke-linejoin="round"
-            letter-spacing="1"
-          >
-            PERU
-          </text>
+            stroke="#18181b"
+            stroke-width="7"
+            stroke-linejoin="miter"
+            stroke-miterlimit="4"
+          />
 
-          <!-- Relleno P (rojo), ER (gris perla sombreado), U (rojo) -->
-          <text
-            x="0"
-            y="0"
-            font-family="'Arial Black', Impact, sans-serif"
-            font-weight="900"
-            font-size="88"
-            letter-spacing="1"
-          >
-            <tspan fill="#d91b24">P</tspan><tspan fill="url(#er-shaded)">ER</tspan><tspan fill="#d91b24">U</tspan>
-          </text>
+          <!-- 3. Relleno individual: P (rojo), E (blanco), R (blanco), U (rojo) -->
+          <path
+            fill="#d91b24"
+            fill-rule="evenodd"
+            d="M 0,0 H 54 C 76,0 90,12 90,32 C 90,52 76,64 54,64 H 32 V 100 H 0 Z M 32,22 V 42 H 50 C 57,42 61,38 61,32 C 61,26 57,22 50,22 Z"
+          />
+          <path
+            fill="#ffffff"
+            d="M 102,0 H 184 V 22 H 134 V 39 H 178 V 60 H 134 V 78 H 186 V 100 H 102 Z"
+          />
+          <path
+            fill="#ffffff"
+            fill-rule="evenodd"
+            d="M 198,0 H 254 C 276,0 290,11 290,30 C 290,44 282,54 269,58 L 293,100 H 257 L 238,62 H 230 V 100 H 198 Z M 230,21 V 41 H 249 C 256,41 260,37 260,31 C 260,25 256,21 249,21 Z"
+          />
+          <path
+            fill="#d91b24"
+            d="M 304,0 H 336 V 58 C 336,71 343,78 354,78 C 365,78 372,71 372,58 V 0 H 404 V 59 C 404,86 385,102 354,102 C 323,102 304,86 304,59 Z"
+          />
         </g>
 
         <!-- Subtítulo alineado al ras desde el inicio de E hasta el final de PERU -->
@@ -119,8 +127,7 @@
           font-family="'Trebuchet MS', 'Segoe UI', Arial, sans-serif"
           font-weight="800"
           font-size="33"
-          fill="#1e1b6b"
-        >
+          fill="#ffffff"        >
           european mobile media association
         </text>
       </svg>

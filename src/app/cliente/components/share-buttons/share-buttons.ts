@@ -11,9 +11,40 @@ export class ShareButtons {
   @Input() shareTitle: string = '';
   @Input() shareUrl: string = '';
 
+  // ID de la sección que se desea imprimir
+  @Input() printTargetId: string = '';
+
+
   printSection() {
-    // Esto abre el diálogo nativo del navegador. 
-    // El CSS @media print se encargará de ocultar lo que no queremos.
+    if (typeof window === 'undefined') return;
+
+    // Si no se especifica una sección, conserva la impresión general
+    if (!this.printTargetId) {
+      window.print();
+      return;
+    }
+
+    const target = document.getElementById(this.printTargetId);
+
+    if (!target) {
+      console.error(
+        `No se encontró la sección de impresión: ${this.printTargetId}`
+      );
+      return;
+    }
+
+    // Activamos los estilos exclusivos de impresión
+    document.body.classList.add('printing-section');
+    target.classList.add('print-target');
+
+    // Restauramos la página al cerrar el diálogo de impresión
+    const cleanup = () => {
+      document.body.classList.remove('printing-section');
+      target.classList.remove('print-target');
+    };
+
+    window.addEventListener('afterprint', cleanup, { once: true });
+
     window.print();
   }
 

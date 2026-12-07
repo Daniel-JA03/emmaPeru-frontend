@@ -1,1 +1,82 @@
-<p>Quienes somos</p>
+<section id="who-is-print" class="who-is-section printable-area">
+
+  <!-- ===== HEADER ===== -->
+  <div class="container">
+    <header class="who-is-header">
+      <span class="section-tag">EQUIPO</span>
+      <h1>Quiénes <span class="highlight">Somos</span></h1>
+      <p class="header-subtitle">
+        Conoce al equipo detrás de EMMA: las personas que impulsan la cultura del
+        audio automotriz en todo el mundo.
+      </p>
+    </header>
+  </div>
+
+  <!-- ===== INTRO ===== -->
+  <div class="container">
+    <div class="who-is-intro">
+      <h2>{{ introTitle }}</h2>
+      <p>{{ introText }}</p>
+    </div>
+
+    <!-- ===== GRID DE EQUIPO ===== -->
+    <div class="team-grid">
+      @for (member of team; track member.name) {
+        <article class="team-card print-avoid-break">
+
+          <!-- Foto -->
+          <div class="member-photo">
+            <img
+              [src]="member.photo"
+              [alt]="member.name"
+              loading="lazy"
+              (error)="onImageError($event)"
+            />
+          </div>
+
+          <!-- Información -->
+          <div class="member-info">
+            <div class="member-top">
+              <h3 class="member-name">{{ member.name }}</h3>
+              <span class="member-role">{{ member.role }}</span>
+            </div>
+
+            <p class="member-responsibilities">
+              {{ member.responsibilities }}
+            </p>
+
+            <ul class="member-contacts">
+              @if (member.phone) {
+                <li>
+                  <i class="bi bi-telephone"></i>
+                  <a [href]="'tel:' + member.phone">{{ member.phone }}</a>
+                </li>
+              }
+              @if (member.mobile) {
+                <li>
+                  <i class="bi bi-phone"></i>
+                  <a [href]="'tel:' + member.mobile">{{ member.mobile }}</a>
+                </li>
+              }
+              <li>
+                <i class="bi bi-envelope"></i>
+                <a [href]="'mailto:' + member.email">{{ member.email }}</a>
+              </li>
+            </ul>
+          </div>
+
+        </article>
+      }
+    </div>
+
+    <!-- ===== SHARE BUTTONS ===== -->
+    <app-share-buttons
+      class="no-print"
+      shareTitle="Quiénes somos - EMMA Perú"
+      [shareUrl]="currentUrl"
+      [printTargetId]="'who-is-print'">
+    </app-share-buttons>
+
+  </div>
+
+</section>

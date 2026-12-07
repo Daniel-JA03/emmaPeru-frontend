@@ -1,86 +1,145 @@
+/* =====================================================
+   ABOUT SECTION — TEMA OSCURO (igual al home)
+   ===================================================== */
+
 .about-section {
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 40px 24px 60px;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  color: #333;
+  width: 100%;
+  background: linear-gradient(180deg, #09090b 0%, #111216 100%);
+  color: #f8fafc;
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-/* Header */
-.about-header {
-  border-bottom: 1px solid #e0e0e0;
-  padding-bottom: 20px;
-  margin-bottom: 40px;
+/* ===== CONTAINER ===== */
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* ===== SECTION HEADER ===== */
+.section-header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 0.5rem;
+  padding: 3.5rem 0 2.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  margin-bottom: 3rem;
+
+  .section-tag {
+    display: inline-block;
+    font-size: 0.9rem;
+    font-weight: 800;
+    color: #38bdf8;          /* 👈 azul claro sobre oscuro */
+    letter-spacing: 2.2px;
+    text-transform: uppercase;
+  }
 
   h1 {
-    font-size: 2rem;
-    font-weight: 700;
-    color: #1a1a2e;
+    font-size: clamp(2.3rem, 4.5vw, 3.2rem);
+    font-weight: 800;
+    color: #f8fafc;
+    letter-spacing: -0.5px;
+    line-height: 1.15;
     margin: 0;
-    letter-spacing: 1px;
+
+    .highlight {
+      color: #38bdf8;        /* 👈 igual a collaborators-section */
+    }
+  }
+
+  .section-subtitle {
+    font-size: 1.05rem;
+    color: #a1a1aa;
+    line-height: 1.6;
+    max-width: 760px;
+    margin: 0;
   }
 }
 
-/* Facts Block */
+/* ===== BODY ===== */
+.about-body {
+  background: transparent;
+  padding-bottom: 3.5rem;
+}
+
+/* ===== FACTS BLOCK ===== */
 .facts-block {
   display: flex;
   gap: 40px;
   align-items: flex-start;
-  margin-bottom: 40px;
+  margin-bottom: 3rem;
 
   .facts-text {
     flex: 1;
 
     h2 {
-      font-size: 1.35rem;
+      font-size: 1.4rem;
       font-weight: 700;
-      color: #1a1a2e;
-      margin-bottom: 20px;
+      color: #f8fafc;
+      margin-bottom: 1.25rem;
+      letter-spacing: -0.3px;
     }
 
     p {
       font-size: 1rem;
       line-height: 1.75;
-      color: #555;
-      margin-bottom: 16px;
+      color: #a1a1aa;
+      margin-bottom: 1rem;
     }
   }
 
-  // .facts-logo {
-  //   flex-shrink: 0;
-  //   width: 220px;
-
-  //   img {
-  //     width: 100%;
-  //     height: auto;
-  //   }
-  // }
-
+  /* El logo va en caja BLANCA porque el SVG tiene texto oscuro */
   .facts-logo {
-  display: flex;
-  justify-content: center;
-  align-items: center;
+    flex-shrink: 0;
+    width: 240px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    padding: 1.5rem;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    transition: all 0.25s ease;
 
-  .emma-logo {
-    width: 100%;
-    max-width: 330px;
-    height: auto;
-    object-fit: contain;
+    &:hover {
+      border-color: #0067a5;
+      box-shadow: 0 14px 30px rgba(0, 103, 165, 0.25);
+    }
+
+    .emma-logo {
+      width: 100%;
+      max-width: 220px;
+      height: auto;
+      object-fit: contain;
+    }
   }
 }
 
-  
-}
-
-/* Benefits List */
+/* ===== BENEFITS ===== */
 .benefits-block {
-  margin-bottom: 40px;
+  margin-bottom: 2.5rem;
 
   h3 {
-    font-size: 1.15rem;
+    font-size: 1.2rem;
     font-weight: 700;
-    color: #1a1a2e;
-    margin-bottom: 16px;
+    color: #f8fafc;
+    margin-bottom: 1rem;
+    position: relative;
+    padding-bottom: 10px;
+
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 40px;
+      height: 2px;
+      background: #38bdf8;
+    }
   }
 
   .benefits-list {
@@ -88,138 +147,180 @@
 
     li {
       font-size: 1rem;
-      color: #444;
+      color: #a1a1aa;
       margin-bottom: 8px;
       line-height: 1.6;
-    }
-  }
-}
 
-/* Benefit Details */
-.benefit-details {
-  margin-bottom: 40px;
-
-  .benefit-detail {
-    margin-bottom: 32px;
-
-    h3 {
-      font-size: 1.2rem;
-      font-weight: 700;
-      color: #1a1a2e;
-      margin-bottom: 12px;
-    }
-
-    p {
-      font-size: 1rem;
-      line-height: 1.75;
-      color: #555;
-    }
-  }
-}
-
-/* Targets */
-.targets-block {
-  margin-bottom: 40px;
-
-  .targets-intro {
-    font-size: 1rem;
-    color: #555;
-    margin-bottom: 16px;
-  }
-
-  .targets-list {
-    list-style: none;
-    padding: 0;
-
-    li {
-      font-size: 1.05rem;
-      color: #444;
-      margin-bottom: 14px;
-      line-height: 1.6;
-
-      strong {
-        color: #1a1a2e;
+      &::marker {
+        color: #38bdf8;
         font-weight: 700;
       }
     }
   }
 }
 
-/* Contact */
+/* ===== BENEFIT DETAILS (cards oscuras = collaborator-card) ===== */
+.benefit-details {
+  margin-bottom: 3rem;
+
+  .benefit-detail {
+    margin-bottom: 1.75rem;
+    padding: 1.5rem;
+    background-color: #14151a;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-left: 4px solid #0067a5;
+    border-radius: 10px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+
+    &:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255, 255, 255, 0.1);
+      border-left-color: #38bdf8;
+      box-shadow: 0 14px 30px rgba(0, 103, 165, 0.25);
+    }
+
+    h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #f8fafc;
+      margin-bottom: 0.75rem;
+
+      &::first-line {
+        color: #38bdf8;
+      }
+    }
+
+    p {
+      font-size: 0.98rem;
+      line-height: 1.7;
+      color: #a1a1aa;
+      margin: 0;
+    }
+  }
+}
+
+/* ===== TARGETS (pills oscuras) ===== */
+.targets-block {
+  margin-bottom: 3rem;
+
+  .targets-intro {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #f8fafc;
+    margin-bottom: 1.25rem;
+  }
+
+  .targets-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+
+    li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 1rem;
+      color: #a1a1aa;
+      line-height: 1.6;
+      padding: 14px 18px;
+      background-color: #14151a;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      transition: all 0.25s ease;
+
+      &:hover {
+        background-color: #18191f;
+        border-color: #0067a5;
+        transform: translateX(4px);
+        color: #f8fafc;
+      }
+
+      strong {
+        color: #38bdf8;
+        font-weight: 800;
+        font-size: 1.05rem;
+        flex-shrink: 0;
+      }
+    }
+  }
+}
+
+/* ===== CONTACT (banner con gradiente azul de marca) ===== */
 .contact-block {
-  margin-bottom: 40px;
+  margin-bottom: 2.5rem;
+  padding: 1.5rem 1.75rem;
+  background: linear-gradient(135deg, #0067a5 0%, #0a165e 100%);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  border-radius: 10px;
+  color: #f8fafc;
+  box-shadow: 0 6px 20px rgba(0, 103, 165, 0.2);
 
   p {
     font-size: 1rem;
-    color: #555;
-
-    a {
-      color: #1a3a8a;
-      text-decoration: none;
-      font-weight: 600;
-
-      &:hover {
-        text-decoration: underline;
-      }
-    }
+    margin: 0;
+    line-height: 1.6;
   }
-}
 
-/* Sponsors */
-.sponsors-block {
-  h3 {
-    font-size: 1.15rem;
+  a {
+    color: #ffffff;
+    text-decoration: none;
     font-weight: 700;
-    color: #1a1a2e;
-    margin-bottom: 20px;
-  }
+    border-bottom: 1px dashed rgba(255, 255, 255, 0.6);
+    transition: all 0.2s ease;
 
-  .sponsors-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
-    gap: 16px;
-    align-items: center;
-
-    .sponsor-item {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 12px;
-      background: #fff;
-      border: 1px solid #eee;
-      border-radius: 6px;
-      transition: box-shadow 0.2s ease;
-
-      &:hover {
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-      }
-
-      img {
-        max-width: 100%;
-        max-height: 50px;
-        object-fit: contain;
-      }
+    &:hover {
+      border-bottom-color: #38bdf8;
+      color: #38bdf8;
     }
   }
 }
 
+/* ===== SHARE BUTTONS (adaptados al tema oscuro) ===== */
+::ng-deep .share-block {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+
+  .share-title {
+    color: #f8fafc;
+    font-weight: 700;
+  }
+
+  .share-btn {
+    background-color: #14151a;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #f8fafc;
+
+    svg {
+      color: #a1a1aa;
+    }
+
+    &:hover {
+      background-color: #0067a5;
+      border-color: #38bdf8;
+      color: #ffffff;
+
+      svg {
+        color: #ffffff;
+      }
+    }
+  }
+}
 
 /* =========================================
    ESTILOS DE IMPRESIÓN (PDF / Print)
    ========================================= */
 @media print {
-  // 1. Ocultar absolutamente todo por defecto
-  body * {
-    visibility: hidden;
-  }
+  body * { visibility: hidden; }
 
-  // 2. Hacer visible SOLO el área que queremos imprimir
-  .printable-area, 
-  .printable-area * {
-    visibility: visible;
-  }
+  .printable-area,
+  .printable-area * { visibility: visible; }
 
-  // 3. Posicionar el área imprimible en la esquina superior izquierda
+  /* Forzar fondo blanco al imprimir */
   .printable-area {
     position: absolute;
     left: 0;
@@ -227,39 +328,64 @@
     width: 100%;
     margin: 0;
     padding: 20px;
-    background: white; // Asegurar fondo blanco para ahorrar tinta
+    background: white !important;
+    color: #18181b !important;
   }
 
-  // 4. Asegurar que los botones de compartir NO se impriman (doble seguridad)
-  .share-block, .no-print {
+  .share-block,
+  .no-print,
+  app-sponsors-carousel {
     display: none !important;
   }
 
-  // 5. Ajustes menores para que el PDF se vea profesional
+  /* Revertir textos a oscuro para el PDF */
   h1, h2, h3 {
-    color: #1a1a2e !important;
-    -webkit-print-color-adjust: exact;
-    print-color-adjust: exact;
+    color: #18181b !important;
+
+    .highlight {
+      color: #0067a5 !important;
+    }
   }
-  
+
+  p, li, span {
+    color: #333 !important;
+  }
+
+  .benefit-detail,
+  .targets-list li {
+    background: #fafafa !important;
+    border-color: #e4e4e7 !important;
+    box-shadow: none !important;
+  }
+
   a {
     text-decoration: none;
     color: #333 !important;
   }
 }
 
-/* Responsive */
+/* ===== RESPONSIVE ===== */
 @media (max-width: 768px) {
+  .section-header {
+    padding: 2.5rem 0 1.75rem;
+  }
+
   .facts-block {
     flex-direction: column;
+    gap: 24px;
 
     .facts-logo {
-      width: 180px;
+      width: 100%;
+      max-width: 240px;
       margin: 0 auto;
     }
   }
 
-  .sponsors-grid {
-    grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+  .benefit-detail {
+    padding: 1.25rem;
+  }
+
+  .contact-block {
+    padding: 1.25rem;
   }
 }

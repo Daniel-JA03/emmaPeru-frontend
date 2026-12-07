@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { ShareButtons } from '../../../components/share-buttons/share-buttons';
+import { SponsorsCaruosel } from '../../../components/sponsors-caruosel/sponsors-caruosel';
 
 interface Benefit {
   id: number;
@@ -15,7 +16,7 @@ interface Target {
 @Component({
   selector: 'app-about-us',
   standalone: true,
-  imports: [ShareButtons],
+  imports: [ShareButtons, SponsorsCaruosel],
   styleUrl: './about-us.scss',
   templateUrl: './about-us.html',
 })
@@ -28,9 +29,9 @@ export class AboutUs {
   basicFacts = {
     title: 'Fechas y datos básicos sobre EMMA',
     paragraphs: [
-      'Lorem ipsum dolor sit amet consectetur adipisicing elit. Nemo, vel.',
-      'Lorem ipsum dolor sit amet consectetur adipisicing elit. Nemo, vel.',
-      'Lorem ipsum dolor sit amet consectetur adipisicing elit. Nemo, vel.',
+      'Lorem ipsum dolor sit amet consectetur adipisicing elit. Nemo, vel. Lorem ipsum dolor sit amet consectetur adipisicing elit. Nemo, vel. Lorem ipsum dolor sit amet consectetur adipisicing elit. Nemo, vel. Lorem ipsum dolor sit amet consectetur adipisicing elit. Nemo, vel. Lorem ipsum dolor sit amet consectetur adipisicing elit. Nemo, vel. Lorem ipsum dolor sit amet consectetur adipisicing elit. Nemo, vel.',
+      'Lorem ipsum dolor sit amet consectetur adipisicing elit. Nemo, vel. Lorem ipsum dolor sit amet consectetur adipisicing elit. Nemo, vel. Lorem ipsum dolor sit amet consectetur adipisicing elit. Nemo, vel. Lorem ipsum dolor sit amet consectetur adipisicing elit. Nemo, vel. Lorem ipsum dolor sit amet consectetur adipisicing elit. Nemo, vel. Lorem ipsum dolor sit amet consectetur adipisicing elit. Nemo, vel.',
+      'Lorem ipsum dolor sit amet consectetur adipisicing elit. Nemo, vel. Lorem ipsum dolor sit amet consectetur adipisicing elit. Nemo, vel. Lorem ipsum dolor sit amet consectetur adipisicing elit. Nemo, vel. Lorem ipsum dolor sit amet consectetur adipisicing elit. Nemo, vel. Lorem ipsum dolor sit amet consectetur adipisicing elit. Nemo, vel. Lorem ipsum dolor sit amet consectetur adipisicing elit. Nemo, vel.',
     ],
   };
 

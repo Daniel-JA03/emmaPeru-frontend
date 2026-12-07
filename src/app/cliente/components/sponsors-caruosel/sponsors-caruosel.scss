@@ -1,0 +1,150 @@
+/* ===== SECCIÓN OSCURA (igual a colaboradores) ===== */
+.sponsors-section {
+  background: linear-gradient(180deg, #111216 0%, #09090b 100%);
+  color: #f8fafc;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 3.5rem 1.5rem;
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; /* 👈 unificada */
+
+  .container {
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+}
+
+/* ===== HEADER CON HIGHLIGHT AZUL ===== */
+.section-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.25rem;
+  margin-bottom: 2rem;
+
+  h2 {
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    font-weight: 800;
+    color: #f8fafc;
+    letter-spacing: -0.5px;
+    line-height: 1.15;
+    margin: 0;
+
+    .highlight {
+      color: #38bdf8;
+      font-weight: 600;
+    }
+  }
+}
+
+/* ===== VIEWPORT DEL CARRUSEL ===== */
+.carousel-viewport {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  padding: 10px 0;
+}
+
+/* Fades adaptados al fondo oscuro */
+.carousel-fade {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 100px;
+  z-index: 2;
+  pointer-events: none;
+
+  &.carousel-fade-left {
+    left: 0;
+    background: linear-gradient(to right, #09090b 0%, transparent 100%);
+  }
+
+  &.carousel-fade-right {
+    right: 0;
+    background: linear-gradient(to left, #09090b 0%, transparent 100%);
+  }
+}
+
+/* ===== PISTA ANIMADA ===== */
+.carousel-track {
+  display: flex;
+  gap: 1.75rem;
+  width: max-content;
+  animation: scroll-left var(--duration, 40s) linear infinite;
+
+  &.paused {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes scroll-left {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* ===== CARD DE SPONSOR (idéntica a collaborator-card) ===== */
+.sponsor-card {
+  flex-shrink: 0;
+  width: 310px;
+  background-color: #14151a;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  padding: 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+
+  &:hover {
+    transform: translateY(-5px);
+    border-color: #0067a5;
+    box-shadow: 0 14px 30px rgba(0, 103, 165, 0.25);
+
+    .sponsor-logo-box {
+      transform: scale(1.02);
+    }
+  }
+}
+
+/* ===== LOGO BOX BLANCO (idéntico a emma-logo-box) ===== */
+.sponsor-logo-box {
+  width: 100%;
+  height: 145px;
+  background-color: #ffffff;
+  border-radius: 8px;
+  padding: 0.85rem 1.15rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.25s ease;
+
+  img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+  }
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .sponsor-card {
+    width: 260px;
+  }
+
+  .carousel-fade {
+    width: 50px;
+  }
+}
+
+@media (max-width: 480px) {
+  .sponsor-card {
+    width: 220px;
+    padding: 1rem;
+  }
+
+  .sponsor-logo-box {
+    height: 120px;
+  }
+}

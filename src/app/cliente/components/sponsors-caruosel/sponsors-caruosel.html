@@ -1,0 +1,35 @@
+<!-- Sección oscura estilo colaboradores -->
+<section class="sponsors-section">
+  <div class="container">
+    <div class="section-header">
+      <h2><span class="highlight">{{ title }}</span></h2>
+    </div>
+
+    <div class="carousel-viewport" (mouseenter)="pause()" (mouseleave)="resume()">
+      <!-- Fades adaptados al fondo oscuro -->
+      <div class="carousel-fade carousel-fade-left"></div>
+      <div class="carousel-fade carousel-fade-right"></div>
+
+      <!-- Pista animada -->
+      <div
+        class="carousel-track"
+        [class.paused]="isPaused()"
+        [style.--duration]="speed + 's'"
+      >
+        @for (sponsor of extendedList(); track sponsor.name + $index) {
+          <div class="sponsor-card">
+            <div class="sponsor-logo-box">
+              <img
+                [src]="sponsor.image"
+                [alt]="sponsor.name"
+                [title]="sponsor.name"
+                loading="lazy"
+                (error)="onImageError($event)"
+              />
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</section>

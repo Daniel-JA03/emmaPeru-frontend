@@ -1,1 +1,80 @@
-<p>sponsors works!</p>
+
+<section id="sponsors-print" class="sponsors-page printable-area">
+
+  <!-- ===== HEADER ===== -->
+  <div class="container">
+    <header class="sponsors-header">
+      <span class="section-tag">PARTNERS</span>
+      <h1>Nuestros <span class="highlight">Sponsors</span></h1>
+      <p class="header-subtitle">
+        Las marcas que confían en EMMA y hacen posible cada competencia,
+        evento y proyecto de nuestra asociación.
+      </p>
+    </header>
+  </div>
+
+  <!-- ===== FILTRO POR CATEGORÍA ===== -->
+<div class="container no-print">
+  <div class="filter-bar">
+    <span class="filter-label">Filtrar por:</span>
+    <div class="filter-pills">
+      @for (cat of categories; track cat) {
+        <button
+          class="filter-pill"
+          [class.active]="selectedCategory() === cat"
+          type="button"
+          (click)="selectCategory(cat)"
+        >
+          {{ cat }}
+        </button>
+      }
+    </div>
+  </div>
+</div>
+
+  <!-- ===== GRID DE SPONSORS ===== -->
+  <div class="container">
+    @if (filteredSponsors().length > 0) {
+      <div class="sponsors-grid">
+        @for (sponsor of filteredSponsors(); track sponsor.id) {
+          <app-sponsor-card
+            class="print-avoid-break"
+            [sponsor]="sponsor"
+          />
+        }
+      </div>
+    } @else {
+      <div class="sponsors-empty">
+        <i class="bi bi-emoji-frown"></i>
+        <p>No hay sponsors en esta categoría por el momento.</p>
+      </div>
+    }
+  </div>
+
+  <!-- ===== CTA PARA SER SPONSOR ===== -->
+  <div class="container">
+    <div class="sponsor-cta print-avoid-break">
+      <div class="cta-content">
+        <h3>¿Quieres ser parte de EMMA?</h3>
+        <p>
+          Únete a las marcas que impulsan la cultura del audio automotriz
+          a nivel mundial. Contáctanos para conocer los planes de patrocinio.
+        </p>
+      </div>
+      <a routerLink="/contact" class="cta-btn">
+        <i class="bi bi-handshake"></i>
+        <span>Hazte Sponsor</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- ===== SHARE BUTTONS ===== -->
+  <div class="container no-print">
+    <app-share-buttons
+      shareTitle="Sponsors - EMMA Perú"
+      [shareUrl]="currentUrl"
+      [printTargetId]="'sponsors-print'">
+    </app-share-buttons>
+  </div>
+
+</section>

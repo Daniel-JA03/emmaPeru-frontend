@@ -8,11 +8,10 @@ import { ImpressionsSection } from '../../components/impressions-section/impress
 import { QuickAccess } from '../../components/quick-access/quick-access';
 import { VideoBanner } from '../../components/video-banner/video-banner';
 
-
 @Component({
   selector: 'app-home',
   standalone: true,
-imports: [RouterLink, Hero, NewsCard, CollaboratorCard, SponsorMarca, ImpressionsSection, QuickAccess, VideoBanner],
+  imports: [RouterLink, Hero, NewsCard, CollaboratorCard, SponsorMarca, ImpressionsSection, QuickAccess, VideoBanner],
   templateUrl: './home.html',
   styleUrl: './home.scss',
 })
@@ -24,7 +23,7 @@ export class Home {
       date: '15 de Noviembre, 2026',
       region: 'EMMA PERÚ',
       category: 'INFORME DEL EVENTO',
-      excerpt: 'Conoce las fechas confirmadas, categorías abiertas y requisitos técnicos para participar en la primera válida nacional.',
+      excerpt: 'Conoce las fechas confirmadas, categorías abiertas y requisitos técnicos para competir.',
       image: '/images/noticia-1.jpg',
       route: '/news',
     },
@@ -34,7 +33,7 @@ export class Home {
       date: '08 de Noviembre, 2026',
       region: 'EMMA GLOBAL',
       category: 'REGLAMENTO',
-      excerpt: 'Revisa las actualizaciones de juzgamiento en Sound Quality, ESQL y Multimedia alineadas con EMMA Global.',
+      excerpt: 'Revisa las actualizaciones de juzgamiento en Sound Quality, ESQL y Multimedia oficial.',
       image: '/images/noticia-2.jpg',
       route: '/competition/rules',
     },
@@ -44,22 +43,13 @@ export class Home {
       date: '02 de Noviembre, 2026',
       region: 'EMMA PERÚ',
       category: 'COMUNIDAD',
-      excerpt: 'Certifícate con instructores internacionales y lleva el nivel de tus instalaciones de audio automotriz al siguiente nivel.',
+      excerpt: 'Certifícate con instructores internacionales y perfecciona tus instalaciones de audio.',
       image: '/images/noticia-3.jpg',
       route: '/about/sobre-nosotros',
     },
   ];
 
   collaborators: CollaboratorItem[] = [
-    {
-      id: 1,
-      countryLabel: 'Spain',
-      name: 'EMMA Spain',
-      contact: 'Jose Antonio Fernandez Combarros',
-      address: ['EMMA PERFORMANCE GROUP SL', 'Calle Josep Galtes, 22', 'Igualada 08700, Spain'],
-      websiteUrl: 'https://emma-spain.com',
-      websiteLabel: 'emma-spain.com',
-    },
     {
       id: 2,
       countryLabel: 'Brasil',
@@ -70,6 +60,15 @@ export class Home {
       email: 'contato@emmabrasil.com.br',
       websiteUrl: 'https://emmabrasil.com.br',
       websiteLabel: 'emmabrasil.com.br',
+    },
+    {
+      id: 1,
+      countryLabel: 'Spain',
+      name: 'EMMA Spain',
+      contact: 'Jose Antonio Fernandez Combarros',
+      address: ['EMMA PERFORMANCE GROUP SL', 'Calle Josep Galtes, 22', 'Igualada 08700, Spain'],
+      websiteUrl: 'https://emma-spain.com',
+      websiteLabel: 'emma-spain.com',
     },
     {
       id: 3,

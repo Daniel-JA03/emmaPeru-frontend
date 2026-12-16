@@ -1,1 +1,171 @@
-<p>rules works!</p>
+<section class="rules-page">
+  <!-- ==========================================
+       HERO / ENCABEZADO DE SECCIÓN
+       ========================================== -->
+  <header class="rules-hero">
+    <div class="container">
+      <span class="section-badge">NORMATIVA OFICIAL 2026</span>
+      <h1>Reglamento de la <span class="highlight">Competición 2026</span></h1>
+      <p class="subtitle">
+        Consulta las bases técnicas, divisiones de categorías y manuales oficiales de juzgamiento
+        aplicables a todos los eventos nacionales de <strong>EMMA Perú</strong>.
+      </p>
+
+      <div class="hero-meta">
+        <span class="meta-item">
+          <i class="bi bi-shield-check"></i>
+          Estándar Internacional EMMA GmbH
+        </span>
+        <span class="meta-separator" aria-hidden="true">•</span>
+        <span class="meta-item">
+          <i class="bi bi-translate"></i>
+          Manuales oficiales en Español
+        </span>
+        <span class="meta-separator" aria-hidden="true">•</span>
+        <span class="meta-item">
+          <i class="bi bi-calendar2-check"></i>
+          Temporada 2026–2027
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==========================================
+       DOCUMENTOS Y MANUALES OFICIALES (6 PDFs)
+       ========================================== -->
+  <section class="rules-docs-section">
+    <div class="container">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">DOCUMENTACIÓN OFICIAL</span>
+          <h2>Reglamento y <span class="highlight">Libros de Jueces</span></h2>
+        </div>
+        <p class="heading-note">
+          Los manuales de jueces constituyen la base válida para todo procedimiento de evaluación en pista.
+        </p>
+      </div>
+
+      <div class="docs-grid">
+        @for (doc of documents; track doc.id) {
+          <article class="doc-card" [class.featured-doc]="doc.id === 'rulebook'">
+            <div class="doc-card-top">
+              <span class="doc-code">{{ doc.code }}</span>
+              <span class="doc-badge">{{ doc.badge }}</span>
+            </div>
+
+            <h3>{{ doc.title }}</h3>
+            <span class="doc-edition">{{ doc.edition }}</span>
+            <p>{{ doc.description }}</p>
+
+            <div class="doc-actions">
+              <a
+                [href]="doc.fileUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-doc-view"
+              >
+                <i class="bi bi-eye"></i>
+                <span>Ver PDF</span>
+              </a>
+
+              <a
+                [href]="doc.fileUrl"
+                [attr.download]="doc.fileName"
+                class="btn-doc-download"
+              >
+                <i class="bi bi-download"></i>
+                <span>Descargar</span>
+              </a>
+            </div>
+          </article>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       RESUMEN TÉCNICO POR MODALIDAD (FILTRO)
+       ========================================== -->
+  <section class="rules-categories-section">
+    <div class="container">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">GUÍA RÁPIDA DEL COMPETIDOR</span>
+          <h2>Criterios clave por <span class="highlight">Categoría</span></h2>
+        </div>
+      </div>
+
+      <div class="filter-bar" role="tablist" aria-label="Filtrar categorías del reglamento">
+        <button
+          type="button"
+          class="filter-btn"
+          [class.active]="selectedCategory() === 'all'"
+          (click)="selectCategory('all')"
+        >
+          Todas las modalidades
+        </button>
+        @for (cat of categories; track cat.id) {
+          <button
+            type="button"
+            class="filter-btn"
+            [class.active]="selectedCategory() === cat.id"
+            (click)="selectCategory(cat.id)"
+          >
+            {{ cat.name }}
+          </button>
+        }
+      </div>
+
+      <div class="categories-grid">
+        @for (cat of filteredCategories(); track cat.id) {
+          <article class="category-card">
+            <div class="category-header">
+              <h3>{{ cat.name }}</h3>
+              <p>{{ cat.summary }}</p>
+            </div>
+
+            <ul class="highlights-list">
+              @for (item of cat.highlights; track item.title) {
+                <li>
+                  <i class="bi bi-check2-circle"></i>
+                  <div>
+                    <strong>{{ item.title }}</strong>
+                    <span>{{ item.detail }}</span>
+                  </div>
+                </li>
+              }
+            </ul>
+          </article>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       SIGUIENTE PASO DEL COMPETIDOR (CTA)
+       ========================================== -->
+  <section class="rules-cta-section">
+    <div class="container">
+      <div class="cta-box">
+        <div class="cta-content">
+          <span class="eyebrow">¿LISTO PARA COMPETIR EN PERÚ?</span>
+          <h2>Revisa las próximas fechas o asegura tu cupo</h2>
+          <p>
+            Verifica la fecha oficial en tu ciudad y registra tu vehículo cumpliendo la normativa técnica 2026.
+          </p>
+        </div>
+
+        <div class="cta-actions">
+          <a routerLink="/competition/calendar" class="btn-secondary-outline">
+            <i class="bi bi-calendar3"></i>
+            <span>Ver Calendario</span>
+          </a>
+          <a routerLink="/competition/inscription" class="btn-primary-emerald">
+            <i class="bi bi-pencil-square"></i>
+            <span>Ir a Inscripción</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</section>

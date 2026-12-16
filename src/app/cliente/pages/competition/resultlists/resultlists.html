@@ -1,1 +1,174 @@
-<p>resultlists works!</p>
+<section class="results-page">
+  <!-- ==========================================
+       HERO / ENCABEZADO DE SECCIÓN
+       ========================================== -->
+  <header class="results-hero no-print">
+    <div class="container">
+      <span class="section-badge">CLASIFICACIÓN OFICIAL</span>
+      <h1>Listas de <span class="highlight">Resultados</span></h1>
+      <p class="subtitle">
+        Consulta los puntajes oficiales, podios por categoría y clasificaciones acumuladas de los
+        eventos sancionados por <strong>EMMA Perú</strong>.
+      </p>
+    </div>
+  </header>
+
+  <!-- ==========================================
+       CONTROLES Y TABLA DE RESULTADOS
+       ========================================== -->
+  <section class="results-content-section">
+    <div class="container">
+      <!-- Barra de selección de evento y búsqueda -->
+      <div class="controls-bar no-print">
+        <div class="event-selector-group">
+          <label for="event-select">Evento / Fecha:</label>
+          <select
+            id="event-select"
+            [value]="selectedEventId()"
+            (change)="selectEvent($any($event.target).value)"
+          >
+            @for (ev of eventSheets; track ev.id) {
+              <option [value]="ev.id">
+                {{ ev.eventTitle }} ({{ ev.date }})
+              </option>
+            }
+          </select>
+        </div>
+
+        <div class="search-group">
+          <i class="bi bi-search"></i>
+          <input
+            type="text"
+            placeholder="Buscar competidor, auto o taller..."
+            [value]="searchQuery()"
+            (input)="onSearch($any($event.target).value)"
+          />
+        </div>
+
+        @if (currentEvent().status === 'published') {
+          <button type="button" class="btn-print" (click)="printResults()">
+            <i class="bi bi-printer"></i>
+            <span>Imprimir acta</span>
+          </button>
+        }
+      </div>
+
+      <!-- Cabecera imprimible del acta seleccionada -->
+      <div id="results-print" class="print-target">
+        <div class="sheet-header">
+          <div>
+            <span class="sheet-eyebrow">ACTA OFICIAL DE JUZGAMIENTO</span>
+            <h2>{{ currentEvent().eventTitle }}</h2>
+            <p class="sheet-meta">
+              <span><i class="bi bi-calendar-event"></i> {{ currentEvent().date }}</span>
+              <span><i class="bi bi-geo-alt"></i> {{ currentEvent().city }} – {{ currentEvent().venue }}</span>
+            </p>
+          </div>
+
+          <span
+            class="sheet-status"
+            [class.is-published]="currentEvent().status === 'published'"
+          >
+            {{ currentEvent().status === 'published' ? 'RESULTADOS OFICIALES' : 'PENDIENTE DE DISPUTA' }}
+          </span>
+        </div>
+
+        @if (currentEvent().status === 'published') {
+          <!-- Pestañas de categoría -->
+          <div class="category-tabs no-print">
+            @for (cat of categories; track cat) {
+              <button
+                type="button"
+                class="tab-btn"
+                [class.active]="selectedCategory() === cat"
+                (click)="selectCategory(cat)"
+              >
+                {{ cat === 'all' ? 'Todas las categorías' : cat }}
+              </button>
+            }
+          </div>
+
+          <!-- Tabla de posiciones -->
+          @if (filteredResults().length > 0) {
+            <div class="table-wrapper">
+              <table class="results-table">
+                <thead>
+                  <tr>
+                    <th class="col-pos">Pos.</th>
+                    <th>Competidor</th>
+                    <th>Vehículo</th>
+                    <th>Equipo / Taller</th>
+                    <th>Categoría / Clase</th>
+                    <th class="col-num">Sonido / SPL</th>
+                    <th class="col-num">Instalación</th>
+                    <th class="col-total">Total</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (row of filteredResults(); track row.competitor + row.division) {
+                    <tr [class.podium-row]="row.position <= 3">
+                      <td class="col-pos">
+                        <span
+                          class="pos-badge"
+                          [class.pos-1]="row.position === 1"
+                          [class.pos-2]="row.position === 2"
+                          [class.pos-3]="row.position === 3"
+                        >
+                          {{ row.position }}°
+                        </span>
+                      </td>
+                      <td class="col-competitor">
+                        <strong>{{ row.competitor }}</strong>
+                      </td>
+                      <td>{{ row.vehicle }}</td>
+                      <td>
+                        <span class="team-pill">{{ row.team }}</span>
+                      </td>
+                      <td>
+                        <div class="division-cell">
+                          <span class="cat-mini">{{ row.category }}</span>
+                          <span>{{ row.division }}</span>
+                        </div>
+                      </td>
+                      <td class="col-num">{{ row.soundScore.toFixed(1) }}</td>
+                      <td class="col-num">{{ row.installScore.toFixed(1) }}</td>
+                      <td class="col-total">
+                        <strong>{{ row.totalScore.toFixed(1) }}</strong>
+                      </td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          } @else {
+            <div class="empty-box">
+              <i class="bi bi-search"></i>
+              <h3>No se encontraron registros</h3>
+              <p>Intenta limpiar el filtro de búsqueda o seleccionar otra categoría.</p>
+            </div>
+          }
+        } @else {
+          <!-- Evento aún no disputado -->
+          <div class="pending-box">
+            <i class="bi bi-hourglass-split"></i>
+            <h3>Resultados disponibles al finalizar el evento</h3>
+            <p>
+              Esta fecha aún no se ha disputado. Las planillas oficiales de jueces se publicarán
+              aquí al cierre de la premiación.
+            </p>
+            <div class="pending-actions">
+              <a routerLink="/competition/inscription" class="btn-emerald">
+                <i class="bi bi-pencil-square"></i>
+                <span>Inscribirme a esta fecha</span>
+              </a>
+              <a routerLink="/competition/calendar" class="btn-blue">
+                <i class="bi bi-calendar3"></i>
+                <span>Ver calendario</span>
+              </a>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+</section>

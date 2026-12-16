@@ -31,10 +31,10 @@ export class Navbar {
       label: 'Competencia',
       children: [
         { label: 'Reglamento de la competición 2026', route: '/competition/rules' },
-        { label: 'Inscripción', route: '/competition/inscription' },
+        { label: 'Calendario de eventos', route: '/competition/calendar' },
         { label: 'Listas de resultados', route: '/competition/resultlists' },
         { label: 'Informes de eventos', route: '/competition/eventreports' },
-        { label: 'Calendario de eventos', route: '/competition/calendar' },
+        { label: 'Inscripción', route: '/competition/inscription' },
       ],
     },
     { label: 'Noticias', route: '/news' },

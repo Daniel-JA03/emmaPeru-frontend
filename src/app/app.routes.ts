@@ -58,19 +58,6 @@ export const routes: Routes = [
       // ==========================================
       // PATROCINADORES
       // ==========================================
-      { path: 'sponsors', component: Sponsors },
-
-      // ==========================================
-      // PENDIENTES POR REGISTRAR (Noticias / Miembros)
-      // ==========================================
-      // { path: 'news', ... },
-      // { path: 'members', ... },
-      {
-        path: 'competition',
-        children: [
-          { path: 'inscription', component: Inscription }
-        ]
-      },
 
       { path: 'sponsors', component: Sponsors }
       

@@ -65,6 +65,15 @@ export const routes: Routes = [
       // ==========================================
       // { path: 'news', ... },
       // { path: 'members', ... },
+      {
+        path: 'competition',
+        children: [
+          { path: 'inscription', component: Inscription }
+        ]
+      },
+
+      { path: 'sponsors', component: Sponsors }
+      
     ],
   },
 ];

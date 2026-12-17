@@ -1,1 +1,155 @@
-<p>eventreports works!</p>
+<section class="reports-page">
+  <!-- ==========================================
+       HERO / ENCABEZADO DE SECCIÓN
+       ========================================== -->
+  <header class="reports-hero">
+    <div class="container">
+      <span class="section-badge">CRÓNICAS Y COBERTURA OFICIAL</span>
+      <h1>Informes de <span class="highlight">Eventos</span></h1>
+      <p class="subtitle">
+        Revive lo mejor de cada fecha oficial de <strong>EMMA Perú</strong>: resúmenes técnicos,
+        estadísticas de participación, galerías y crónicas de pista.
+      </p>
+    </div>
+  </header>
+
+  <!-- ==========================================
+       FILTROS Y LISTADO DE INFORMES
+       ========================================== -->
+  <section class="reports-content-section">
+    <div class="container">
+      <!-- Barra de filtros -->
+      <div class="filter-bar">
+        @for (item of filters; track item) {
+          <button
+            type="button"
+            class="filter-btn"
+            [class.active]="selectedFilter() === item"
+            (click)="setFilter(item)"
+          >
+            {{ item === 'all' ? 'Todos los informes' : item }}
+          </button>
+        }
+      </div>
+
+      <!-- Cuadrícula de informes -->
+      <div class="reports-grid">
+        @for (report of filteredReports(); track report.id) {
+          <article class="report-card" [class.is-featured]="report.featured">
+            <div class="report-media">
+              <img [src]="report.image" [alt]="report.title" loading="lazy" />
+              <span class="media-tag">{{ report.tag }}</span>
+            </div>
+
+            <div class="report-body">
+              <div class="report-meta">
+                <span><i class="bi bi-calendar3"></i> {{ report.date }}</span>
+                <span class="sep">|</span>
+                <span><i class="bi bi-geo-alt"></i> {{ report.venue }}</span>
+              </div>
+
+              <h2>{{ report.title }}</h2>
+              <p class="report-summary">{{ report.summary }}</p>
+
+              <!-- Indicadores rápidos del evento -->
+              <div class="report-stats">
+                <div class="stat-item">
+                  <strong>{{ report.stats.cars }}</strong>
+                  <span>Vehículos</span>
+                </div>
+                <div class="stat-item">
+                  <strong>{{ report.stats.categories }}</strong>
+                  <span>Modalidades</span>
+                </div>
+                <div class="stat-item">
+                  <strong>{{ report.stats.judges }}</strong>
+                  <span>Jueces</span>
+                </div>
+              </div>
+
+              <div class="report-actions">
+                <button type="button" class="btn-read-report" (click)="openReport(report)">
+                  <i class="bi bi-journal-text"></i>
+                  <span>Leer informe completo</span>
+                </button>
+
+                @if (report.hasResults) {
+                  <a routerLink="/competition/resultlists" class="btn-results-link">
+                    <i class="bi bi-trophy"></i>
+                    <span>Ver resultados</span>
+                  </a>
+                }
+              </div>
+            </div>
+          </article>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       MODAL DE LECTURA DE INFORME COMPLETO
+       ========================================== -->
+  @if (activeReport(); as report) {
+    <div class="report-modal-backdrop" (click)="closeReport()">
+      <article class="report-modal" (click)="$event.stopPropagation()">
+        <button
+          type="button"
+          class="modal-close"
+          (click)="closeReport()"
+          aria-label="Cerrar informe"
+        >
+          <i class="bi bi-x-lg"></i>
+        </button>
+
+        <div class="modal-banner">
+          <img [src]="report.image" [alt]="report.title" />
+          <div class="modal-banner-overlay">
+            <span class="media-tag">{{ report.tag }}</span>
+            <h2>{{ report.title }}</h2>
+            <p class="modal-meta">
+              <span><i class="bi bi-calendar3"></i> {{ report.date }}</span>
+              <span><i class="bi bi-geo-alt"></i> {{ report.venue }}</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="modal-body">
+          <div class="modal-paragraphs">
+            @for (paragraph of report.fullReport; track paragraph) {
+              <p>{{ paragraph }}</p>
+            }
+          </div>
+
+          <div class="modal-highlights">
+            <h3>Puntos destacados de la jornada</h3>
+            <ul>
+              @for (point of report.highlights; track point) {
+                <li>
+                  <i class="bi bi-check2-circle"></i>
+                  <span>{{ point }}</span>
+                </li>
+              }
+            </ul>
+          </div>
+
+          <div class="modal-footer">
+            @if (report.hasResults) {
+              <a
+                routerLink="/competition/resultlists"
+                class="btn-emerald"
+                (click)="closeReport()"
+              >
+                <i class="bi bi-trophy"></i>
+                <span>Ver tabla de resultados</span>
+              </a>
+            }
+            <button type="button" class="btn-close-footer" (click)="closeReport()">
+              Cerrar crónica
+            </button>
+          </div>
+        </div>
+      </article>
+    </div>
+  }
+</section>

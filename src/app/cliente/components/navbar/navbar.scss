@@ -37,7 +37,6 @@ $emma-red: #d91b24;
         opacity: 0.9;
       }
 
-      /* Mismo azul #0076b6 que el selector de Audiotec Fischer */
       &:hover,
       &.active-parent,
       &.active {
@@ -51,20 +50,20 @@ $emma-red: #d91b24;
     }
   }
 
-  /* Submenú blanco limpio estilo Audiotec Fischer */
+  /* Submenú con fondo suavizado para reducir brillo */
   .dropdown-menu {
     display: none;
     position: absolute;
     top: calc(100% + 0.85rem);
     left: -0.75rem;
     min-width: 280px;
-    background-color: #ffffff;
+    background-color: #e2e8f0;
     padding: 1rem;
     flex-direction: column;
     align-items: stretch;
     gap: 0.2rem;
     border-radius: 0;
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
     z-index: 1001;
 
     &::before {
@@ -76,25 +75,28 @@ $emma-red: #d91b24;
       height: 1rem;
     }
 
-    li a {
+        li a {
       display: block;
       padding: 0.72rem 1rem;
-      color: #52525b;
+      color: #27272a;
       text-decoration: none;
       font-size: 0.92rem;
       font-weight: 700;
       text-transform: none;
-      letter-spacing: 0;
+      letter-spacing: 0.015em;
       border-radius: 0;
-      transition: background-color 0.15s ease, color 0.15s ease;
+      transition: background 0.15s ease, color 0.15s ease;
 
-      /* Mismo azul #0076b6 exacto al pasar el cursor o estar activo */
+      /* Degradado Azul Zafiro Corporativo */
       &:hover,
       &.active {
-        background-color: $atf-blue;
+        background: linear-gradient(90deg, #060c24 0%, #1b2f8d 65%, #0d1846 100%);
         color: #ffffff;
+        font-weight: 600;
       }
     }
+
+
   }
 
   @media (min-width: 992px) {

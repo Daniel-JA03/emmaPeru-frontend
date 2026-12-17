@@ -1,10 +1,10 @@
 import { Component, signal } from '@angular/core';
 
 export interface PartnerMarca {
-  id: 'groundzero' | 'pioneer' | 'hertz' | 'jlaudio';
+  id: 'arcaudio' | 'steg' | 'esbaudio';
   name: string;
   websiteUrl: string;
-  logoUrl?: string; // Opcional: cuando tengas las imágenes reales en /images/partners/...
+  logoUrl?: string;
 }
 
 @Component({
@@ -16,24 +16,19 @@ export interface PartnerMarca {
 export class SponsorMarca {
   readonly partners = signal<PartnerMarca[]>([
     {
-      id: 'groundzero',
-      name: 'Ground Zero',
-      websiteUrl: 'https://ground-zero-audio.com'
+      id: 'arcaudio',
+      name: 'ARC Audio',
+      websiteUrl: 'https://arcaudio.com'
     },
     {
-      id: 'pioneer',
-      name: 'Pioneer',
-      websiteUrl: 'https://pioneer-car.eu'
+      id: 'steg',
+      name: 'STEG Italy',
+      websiteUrl: 'https://stegaudio.it'
     },
     {
-      id: 'hertz',
-      name: 'Hertz Audio',
-      websiteUrl: 'https://hertz-audio.com'
-    },
-    {
-      id: 'jlaudio',
-      name: 'JL Audio',
-      websiteUrl: 'https://jlaudio.com'
+      id: 'esbaudio',
+      name: 'ESB Audio',
+      websiteUrl: 'https://esbaudio.com'
     }
   ]);
 }

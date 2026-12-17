@@ -1,1 +1,168 @@
-<p>calendar works!</p>
+<section class="calendar-page">
+  <!-- ==========================================
+       HERO / ENCABEZADO DE SECCIÓN
+       ========================================== -->
+  <header class="calendar-hero">
+    <div class="container">
+      <span class="section-badge">TEMPORADA OFICIAL 2026–2027</span>
+      <h1>Calendario de <span class="highlight">Eventos</span></h1>
+      <p class="subtitle">
+        Consulta las fechas oficiales, sedes confirmadas y modalidades habilitadas del campeonato
+        nacional de <strong>EMMA Perú</strong>.
+      </p>
+    </div>
+  </header>
+
+  <!-- ==========================================
+       BARRA DE FILTROS Y LISTADO DE EVENTOS
+       ========================================== -->
+  <section class="calendar-list-section">
+    <div class="container">
+      <!-- Filtros -->
+      <div class="filters-panel">
+        <div class="filter-group">
+          <span class="filter-label">Estado:</span>
+          <div class="filter-pills">
+            <button
+              type="button"
+              class="pill-btn"
+              [class.active]="selectedStatus() === 'all'"
+              (click)="setStatus('all')"
+            >
+              Todos
+            </button>
+            <button
+              type="button"
+              class="pill-btn"
+              [class.active]="selectedStatus() === 'open'"
+              (click)="setStatus('open')"
+            >
+              Inscripciones abiertas
+            </button>
+            <button
+              type="button"
+              class="pill-btn"
+              [class.active]="selectedStatus() === 'upcoming'"
+              (click)="setStatus('upcoming')"
+            >
+              Próximos
+            </button>
+            <button
+              type="button"
+              class="pill-btn"
+              [class.active]="selectedStatus() === 'finished'"
+              (click)="setStatus('finished')"
+            >
+              Finalizados
+            </button>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <span class="filter-label">Sede:</span>
+          <div class="filter-pills">
+            @for (city of cities(); track city) {
+              <button
+                type="button"
+                class="pill-btn"
+                [class.active]="selectedCity() === city"
+                (click)="setCity(city)"
+              >
+                {{ city === 'all' ? 'Todas las ciudades' : city }}
+              </button>
+            }
+          </div>
+        </div>
+      </div>
+
+      <!-- Lista de Eventos -->
+      @if (filteredEvents().length > 0) {
+        <div class="events-stack">
+          @for (event of filteredEvents(); track event.id) {
+            <article class="event-row-card" [class.is-finished]="event.status === 'finished'">
+              <!-- Bloque Fecha -->
+              <div class="event-date-box">
+                <span class="date-day">{{ event.day }}</span>
+                <span class="date-month">{{ event.month }}</span>
+                <span class="date-year">{{ event.year }}</span>
+              </div>
+
+              <!-- Contenido Principal -->
+              <div class="event-info">
+                <div class="event-top-meta">
+                  <span class="event-round">{{ event.round }}</span>
+                  <span
+                    class="status-badge"
+                    [class.status-open]="event.status === 'open'"
+                    [class.status-upcoming]="event.status === 'upcoming'"
+                    [class.status-finished]="event.status === 'finished'"
+                  >
+                    {{ event.statusLabel }}
+                  </span>
+                </div>
+
+                <h2>{{ event.title }}</h2>
+                <p class="event-desc">{{ event.description }}</p>
+
+                <div class="event-logistics">
+                  <span>
+                    <i class="bi bi-geo-alt-fill"></i>
+                    <strong>{{ event.city }}:</strong> {{ event.venue }} ({{ event.address }})
+                  </span>
+                  <span>
+                    <i class="bi bi-clock"></i>
+                    {{ event.time }}
+                  </span>
+                </div>
+
+                <div class="event-categories">
+                  @for (cat of event.categories; track cat) {
+                    <span class="cat-tag">{{ cat }}</span>
+                  }
+                </div>
+              </div>
+
+              <!-- Acciones -->
+              <div class="event-actions">
+                @if (event.status === 'open') {
+                  <a routerLink="/competition/inscription" class="btn-action-emerald">
+                    <i class="bi bi-pencil-square"></i>
+                    <span>Inscribirme ahora</span>
+                  </a>
+                } @else if (event.status === 'upcoming') {
+                  <a routerLink="/competition/inscription" class="btn-action-blue">
+                    <i class="bi bi-bell"></i>
+                    <span>Pre-registro</span>
+                  </a>
+                } @else {
+                  <a routerLink="/competition/resultlists" class="btn-action-neutral">
+                    <i class="bi bi-trophy"></i>
+                    <span>Ver resultados</span>
+                  </a>
+                }
+
+                <a routerLink="/competition/rules" class="btn-link-rules">
+                  <i class="bi bi-file-earmark-text"></i>
+                  <span>Reglamento 2026</span>
+                </a>
+              </div>
+            </article>
+          }
+        </div>
+      } @else {
+        <div class="empty-state">
+          <i class="bi bi-calendar-x"></i>
+          <h3>No hay eventos con los filtros seleccionados</h3>
+          <p>Prueba cambiando el estado o seleccionando otra ciudad del Perú.</p>
+          <button
+            type="button"
+            class="pill-btn active"
+            (click)="setStatus('all'); setCity('all')"
+          >
+            Mostrar todos los eventos
+          </button>
+        </div>
+      }
+    </div>
+  </section>
+</section>

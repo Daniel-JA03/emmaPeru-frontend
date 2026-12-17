@@ -1,1 +1,538 @@
-<p>inscription works!</p>
+<section class="registration-page">
+
+  <!-- ===== HEADER ===== -->
+  <div class="container">
+    <header class="registration-header">
+      <span class="section-tag">INSCRIPCIÓN</span>
+      <h1>Regístrate en Eventos EMMA</h1>
+      <p class="header-subtitle">
+        Reserva tu lugar en las próximas competencias oficiales.
+        Proceso seguro, rápido y con confirmación inmediata.
+      </p>
+    </header>
+  </div>
+
+  <!-- ===== STEPPER ===== -->
+  <div class="container">
+    <div class="stepper">
+      @for (step of steps; track step.id; let last = $last) {
+        <button
+          class="step"
+          [class.step--active]="currentStep() === step.id"
+          [class.step--done]="currentStep() > step.id"
+          type="button"
+          (click)="goToStep(step.id)"
+          [disabled]="currentStep() < step.id"
+        >
+          <span class="step-marker">
+            @if (currentStep() > step.id) {
+              <i class="bi bi-check-lg"></i>
+            } @else {
+              {{ step.id }}
+            }
+          </span>
+          <span class="step-label">{{ step.label }}</span>
+        </button>
+
+        @if (!last) {
+          <span class="step-connector" [class.filled]="currentStep() > step.id"></span>
+        }
+      }
+    </div>
+  </div>
+
+  <!-- =====================================================
+       PASO 1 — SELECCIÓN DE EVENTO
+       ===================================================== -->
+  @if (currentStep() === 1) {
+    <div class="container step-content">
+      <h2 class="step-title">Elige tu evento</h2>
+      <p class="step-description">
+        Selecciona el evento al que deseas asistir. Los agotados no están disponibles.
+      </p>
+
+      <div class="events-grid">
+        @for (event of events(); track event.id) {
+          <button
+            type="button"
+            class="event-card"
+            [class.selected]="selectedEventId() === event.id"
+            [class.disabled]="!event.available"
+            (click)="selectEvent(event)"
+            [disabled]="!event.available"
+          >
+            <div class="event-image">
+              <img [src]="event.image" [alt]="event.title" loading="lazy" />
+              <span class="event-date-badge">
+                <i class="bi bi-calendar-event"></i>
+                {{ formatDate(event.date) }}
+              </span>
+              @if (!event.available) {
+                <span class="event-sold-out">AGOTADO</span>
+              }
+            </div>
+
+            <div class="event-body">
+              <h3>{{ event.title }}</h3>
+              <div class="event-meta">
+                <span><i class="bi bi-geo-alt"></i> {{ event.location }}, {{ event.country }}</span>
+              </div>
+
+              <div class="event-footer">
+                <div class="event-price">
+                  <span class="from">desde</span>
+                  <strong>{{ formatPrice(event.basePrice) }}</strong>
+                </div>
+                @if (event.available) {
+                  <span class="spots" [class.low]="event.spotsLeft < 20">
+                    {{ event.spotsLeft }} lugares
+                  </span>
+                }
+              </div>
+
+              <span class="event-check">
+                <i class="bi bi-check-circle-fill"></i>
+              </span>
+            </div>
+          </button>
+        }
+      </div>
+    </div>
+  }
+
+  <!-- =====================================================
+       PASO 2 — TIPO DE ENTRADA
+       ===================================================== -->
+  @if (currentStep() === 2) {
+    <div class="container step-content">
+      <h2 class="step-title">Tipo de entrada</h2>
+      <p class="step-description">
+        Evento seleccionado: <strong>{{ selectedEvent()?.title }}</strong>
+      </p>
+
+      <div class="tickets-grid">
+        @for (ticket of ticketTypes; track ticket.id) {
+          <button
+            type="button"
+            class="ticket-card"
+            [class.selected]="selectedTicketId() === ticket.id"
+            (click)="selectTicket(ticket)"
+          >
+            <div class="ticket-icon">
+              <i class="bi" [class]="ticket.icon"></i>
+            </div>
+
+            <h3>{{ ticket.name }}</h3>
+            <p class="ticket-desc">{{ ticket.description }}</p>
+
+            <ul class="ticket-perks">
+              @for (perk of ticket.perks; track perk) {
+                <li>
+                  <i class="bi bi-check2"></i>
+                  <span>{{ perk }}</span>
+                </li>
+              }
+            </ul>
+
+            <div class="ticket-price">
+              @if (ticket.price === 0) {
+                <span class="free">GRATIS</span>
+              } @else {
+                {{ formatPrice(ticket.price) }}
+              }
+            </div>
+
+            <span class="ticket-check">
+              <i class="bi bi-check-circle-fill"></i>
+            </span>
+          </button>
+        }
+      </div>
+
+      @if (selectedTicket()) {
+        <div class="quantity-box">
+          <span class="qty-label">Cantidad de entradas</span>
+          <div class="qty-control">
+            <button type="button" (click)="decreaseQty()" [disabled]="quantity() <= 1">
+              <i class="bi bi-dash"></i>
+            </button>
+            <span class="qty-value">{{ quantity() }}</span>
+            <button type="button" (click)="increaseQty()" [disabled]="quantity() >= 10">
+              <i class="bi bi-plus"></i>
+            </button>
+          </div>
+        </div>
+      }
+    </div>
+  }
+
+  <!-- =====================================================
+       PASO 3 — DATOS DEL PARTICIPANTE
+       ===================================================== -->
+  @if (currentStep() === 3) {
+    <div class="container step-content">
+      <h2 class="step-title">Datos del participante</h2>
+      <p class="step-description">
+        Información personal para la credencial del evento.
+      </p>
+
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Nombres *</label>
+          <input
+            type="text"
+            [value]="participant().firstName"
+            (input)="updateParticipant('firstName', $any($event.target).value)"
+            placeholder="Juan"
+          />
+        </div>
+
+        <div class="form-group">
+          <label>Apellidos *</label>
+          <input
+            type="text"
+            [value]="participant().lastName"
+            (input)="updateParticipant('lastName', $any($event.target).value)"
+            placeholder="Pérez Gómez"
+          />
+        </div>
+
+        <div class="form-group">
+          <label>Correo electrónico *</label>
+          <input
+            type="email"
+            [value]="participant().email"
+            (input)="updateParticipant('email', $any($event.target).value)"
+            placeholder="correo@ejemplo.com"
+          />
+        </div>
+
+        <div class="form-group">
+          <label>Teléfono *</label>
+          <input
+            type="tel"
+            [value]="participant().phone"
+            (input)="updateParticipant('phone', $any($event.target).value)"
+            placeholder="+51 999 999 999"
+          />
+        </div>
+
+        <div class="form-group">
+          <label>Tipo de documento</label>
+          <select
+            [value]="participant().documentType"
+            (change)="updateParticipant('documentType', $any($event.target).value)"
+          >
+            <option value="DNI">DNI</option>
+            <option value="Pasaporte">Pasaporte</option>
+            <option value="Cédula">Cédula</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Número de documento *</label>
+          <input
+            type="text"
+            [value]="participant().documentNumber"
+            (input)="updateParticipant('documentNumber', $any($event.target).value)"
+            placeholder="45678912"
+          />
+        </div>
+
+        <div class="form-group">
+          <label>Categoría *</label>
+          <select
+            [value]="participant().category"
+            (change)="updateParticipant('category', $any($event.target).value)"
+          >
+            <option value="" disabled>Selecciona una categoría</option>
+            @for (cat of categories; track cat.id) {
+              <option [value]="cat.id">{{ cat.name }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Vehículo (si compite)</label>
+          <input
+            type="text"
+            [value]="participant().carModel"
+            (input)="updateParticipant('carModel', $any($event.target).value)"
+            placeholder="Ej: Toyota GR86"
+          />
+        </div>
+      </div>
+    </div>
+  }
+
+<!-- =====================================================
+     PASO 4 — PAGO
+     ===================================================== -->
+@if (currentStep() === 4) {
+  <div class="container step-content">
+    <div class="checkout-layout">
+
+      <!-- Columna izquierda: método de pago -->
+      <div class="payment-panel">
+        <h2 class="step-title">Método de pago</h2>
+
+        <div class="payment-methods">
+          <button
+            type="button"
+            class="method-btn"
+            [class.active]="paymentMethod() === 'card'"
+            (click)="paymentMethod.set('card')"
+          >
+            <i class="bi bi-credit-card-2-front"></i>
+            <span>Tarjeta</span>
+          </button>
+
+          <button
+            type="button"
+            class="method-btn"
+            [class.active]="paymentMethod() === 'yape'"
+            (click)="paymentMethod.set('yape')"
+          >
+            <i class="bi bi-phone"></i>
+            <span>Yape / Plin</span>
+          </button>
+        </div>
+
+        @if (paymentMethod() === 'card') {
+          <div class="card-form">
+            <div class="form-group full">
+              <label>Número de tarjeta</label>
+              <div class="card-input-wrapper">
+                <input
+                  type="text"
+                  [value]="cardNumber()"
+                  (input)="onCardNumberInput($event)"
+                  placeholder="1234 5678 9012 3456"
+                  inputmode="numeric"
+                />
+                @if (cardBrand()) {
+                  <span class="card-brand" [attr.data-brand]="cardBrand()">
+                    {{ cardBrand() }}
+                  </span>
+                }
+              </div>
+            </div>
+
+            <div class="form-group full">
+              <label>Titular de la tarjeta</label>
+              <input
+                type="text"
+                [value]="cardName()"
+                (input)="cardName.set($any($event.target).value)"
+                placeholder="Como aparece en la tarjeta"
+              />
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label>Vencimiento</label>
+                <input
+                  type="text"
+                  [value]="cardExpiry()"
+                  (input)="onExpiryInput($event)"
+                  placeholder="MM/AA"
+                  inputmode="numeric"
+                />
+              </div>
+              <div class="form-group">
+                <label>CVV</label>
+                <input
+                  type="password"
+                  [value]="cardCvc()"
+                  (input)="onCvcInput($event)"
+                  placeholder="•••"
+                  inputmode="numeric"
+                />
+              </div>
+            </div>
+          </div>
+        }
+
+        @if (paymentMethod() === 'yape') {
+          <div class="alt-method-info">
+            <i class="bi bi-qr-code"></i>
+            <p>
+              Escanea el QR con tu app Yape o Plin después de confirmar la inscripción.
+            </p>
+          </div>
+        }
+
+        <div class="security-note">
+          <i class="bi bi-shield-lock"></i>
+          <span>
+            Pago cifrado con SSL 256-bit. No almacenamos los datos de tu tarjeta.
+            Procesado por <strong>Stripe / Mercado Pago</strong>.
+          </span>
+        </div>
+      </div>
+
+      <!-- Columna derecha: resumen sticky -->
+      <aside class="order-summary">
+        <h3>Resumen del pedido</h3>
+
+        @if (selectedEvent(); as ev) {
+          <div class="summary-event">
+            <h4>{{ ev.title }}</h4>
+            <p>
+              <i class="bi bi-calendar3"></i>
+              {{ formatDate(ev.date) }}
+            </p>
+            <p>
+              <i class="bi bi-geo-alt"></i>
+              {{ ev.location }}, {{ ev.country }}
+            </p>
+          </div>
+        }
+
+        @if (selectedTicket(); as tk) {
+          <div class="summary-line">
+            <span>{{ tk.name }} × {{ quantity() }}</span>
+            <span>{{ formatPrice(subtotal()) }}</span>
+          </div>
+        }
+
+        <div class="summary-line">
+          <span>Tasa de servicio (5%)</span>
+          <span>{{ formatPrice(serviceFee()) }}</span>
+        </div>
+
+        <div class="summary-total">
+          <span>Total</span>
+          <strong>{{ formatPrice(total()) }}</strong>
+        </div>
+
+        <button
+          type="button"
+          class="pay-btn"
+          [disabled]="!canProceed() || isProcessing()"
+          (click)="processPayment()"
+        >
+          @if (isProcessing()) {
+            <i class="bi bi-arrow-repeat spin"></i>
+            <span>Procesando pago...</span>
+          } @else {
+            <i class="bi bi-lock-fill"></i>
+            <span>Pagar {{ formatPrice(total()) }}</span>
+          }
+        </button>
+
+        <div class="payment-badges">
+          <i class="bi bi-credit-card"></i>
+          <i class="bi bi-shield-check"></i>
+          <i class="bi bi-apple"></i>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+}
+
+  <!-- =====================================================
+       PASO 5 — CONFIRMACIÓN
+       ===================================================== -->
+  @if (currentStep() === 5) {
+    <div class="container step-content">
+      <div class="success-card">
+        <div class="success-icon">
+          <i class="bi bi-check-lg"></i>
+        </div>
+
+        <h2>¡Inscripción confirmada!</h2>
+        <p class="success-subtitle">
+          Hemos enviado tu credencial digital al correo
+          <strong>{{ participant().email }}</strong>
+        </p>
+
+        <div class="registration-code">
+          <span class="code-label">Código de inscripción</span>
+          <span class="code-value">{{ registrationCode() }}</span>
+        </div>
+
+        <div class="success-details">
+          <div>
+            <span>Evento</span>
+            <strong>{{ selectedEvent()?.title }}</strong>
+          </div>
+          <div>
+            <span>Entrada</span>
+            <strong>{{ selectedTicket()?.name }} × {{ quantity() }}</strong>
+          </div>
+          <div>
+            <span>Fecha</span>
+            <strong>{{ selectedEvent()?.date ? formatDate(selectedEvent()!.date) : '' }}</strong>
+          </div>
+          <div>
+            <span>Total pagado</span>
+            <strong class="total-paid">{{ formatPrice(total()) }}</strong>
+          </div>
+        </div>
+
+        <div class="success-actions">
+          <button type="button" class="btn-secondary" (click)="resetForm()">
+            <i class="bi bi-plus-circle"></i>
+            Nueva inscripción
+          </button>
+          <a routerLink="/events" class="btn-primary">
+            <i class="bi bi-calendar-week"></i>
+            Ver todos los eventos
+          </a>
+        </div>
+      </div>
+    </div>
+  }
+
+  <!-- ===== NAVEGACIÓN DEL WIZARD ===== -->
+@if (currentStep() >= 1 && currentStep() < 5) {
+  <div class="container wizard-nav">
+
+    @if (currentStep() > 1) {
+      <button
+        type="button"
+        class="nav-btn nav-btn--back"
+        (click)="backStep()"
+      >
+        <i class="bi bi-arrow-left"></i>
+        <span>Anterior</span>
+      </button>
+    }
+
+    @if (currentStep() < 4) {
+      <button
+        type="button"
+        class="nav-btn nav-btn--next"
+        [disabled]="!canProceed()"
+        (click)="nextStep()"
+      >
+        <span>Continuar</span>
+        <i class="bi bi-arrow-right"></i>
+      </button>
+    }
+
+  </div>
+}
+
+  @if (errorMessage()) {
+    <div class="container">
+      <p class="wizard-error">
+        <i class="bi bi-exclamation-triangle"></i>
+        {{ errorMessage() }}
+      </p>
+    </div>
+  }
+
+  <!-- ===== SHARE ===== -->
+  @if (currentStep() === 5) {
+    <div class="container no-print">
+      <app-share-buttons
+        shareTitle="Me inscribí en {{ selectedEvent()?.title }} - EMMA Perú"
+        [shareUrl]="currentUrl">
+      </app-share-buttons>
+    </div>
+  }
+
+</section>

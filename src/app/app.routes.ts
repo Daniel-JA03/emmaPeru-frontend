@@ -5,6 +5,7 @@ import { AboutUs } from './cliente/pages/about/about-us/about-us';
 import { WhoIs } from './cliente/pages/about/who-is/who-is';
 import { Contact } from './cliente/pages/about/contact/contact';
 import { Sponsors } from './cliente/pages/sponsors/sponsors';
+import { Inscription } from './cliente/pages/competition/inscription/inscription';
 
 export const routes: Routes = [
   {
@@ -23,6 +24,13 @@ export const routes: Routes = [
           { path: 'sobre-nosotros', component: AboutUs },
           { path: 'quien-es', component: WhoIs },
           { path: 'contacto', component: Contact }
+        ]
+      },
+
+      {
+        path: 'competition',
+        children: [
+          { path: 'inscription', component: Inscription }
         ]
       },
 

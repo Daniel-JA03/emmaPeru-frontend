@@ -1,13 +1,12 @@
 <section class="registration-page">
-
   <!-- ===== HEADER ===== -->
   <div class="container">
     <header class="registration-header">
       <span class="section-tag">INSCRIPCIÓN</span>
       <h1>Regístrate en Eventos EMMA</h1>
       <p class="header-subtitle">
-        Reserva tu lugar en las próximas competencias oficiales.
-        Proceso seguro, rápido y con confirmación inmediata.
+        Reserva tu lugar en las próximas competencias oficiales. Proceso seguro, rápido y con
+        confirmación inmediata.
       </p>
     </header>
   </div>
@@ -172,9 +171,7 @@
   @if (currentStep() === 3) {
     <div class="container step-content">
       <h2 class="step-title">Datos del participante</h2>
-      <p class="step-description">
-        Información personal para la credencial del evento.
-      </p>
+      <p class="step-description">Información personal para la credencial del evento.</p>
 
       <div class="form-grid">
         <div class="form-group">
@@ -265,172 +262,168 @@
     </div>
   }
 
-<!-- =====================================================
+  <!-- =====================================================
      PASO 4 — PAGO
      ===================================================== -->
-@if (currentStep() === 4) {
-  <div class="container step-content">
-    <div class="checkout-layout">
+  @if (currentStep() === 4) {
+    <div class="container step-content">
+      <div class="checkout-layout">
+        <!-- Columna izquierda: método de pago -->
+        <div class="payment-panel">
+          <h2 class="step-title">Método de pago</h2>
 
-      <!-- Columna izquierda: método de pago -->
-      <div class="payment-panel">
-        <h2 class="step-title">Método de pago</h2>
+          <div class="payment-methods">
+            <button
+              type="button"
+              class="method-btn"
+              [class.active]="paymentMethod() === 'card'"
+              (click)="paymentMethod.set('card')"
+            >
+              <i class="bi bi-credit-card-2-front"></i>
+              <span>Tarjeta</span>
+            </button>
 
-        <div class="payment-methods">
-          <button
-            type="button"
-            class="method-btn"
-            [class.active]="paymentMethod() === 'card'"
-            (click)="paymentMethod.set('card')"
-          >
-            <i class="bi bi-credit-card-2-front"></i>
-            <span>Tarjeta</span>
-          </button>
+            <button
+              type="button"
+              class="method-btn"
+              [class.active]="paymentMethod() === 'yape'"
+              (click)="paymentMethod.set('yape')"
+            >
+              <i class="bi bi-phone"></i>
+              <span>Yape / Plin</span>
+            </button>
+          </div>
 
-          <button
-            type="button"
-            class="method-btn"
-            [class.active]="paymentMethod() === 'yape'"
-            (click)="paymentMethod.set('yape')"
-          >
-            <i class="bi bi-phone"></i>
-            <span>Yape / Plin</span>
-          </button>
-        </div>
+          @if (paymentMethod() === 'card') {
+            <div class="card-form">
+              <div class="form-group full">
+                <label>Número de tarjeta</label>
+                <div class="card-input-wrapper">
+                  <input
+                    type="text"
+                    [value]="cardNumber()"
+                    (input)="onCardNumberInput($event)"
+                    placeholder="1234 5678 9012 3456"
+                    inputmode="numeric"
+                  />
+                  @if (cardBrand()) {
+                    <span class="card-brand" [attr.data-brand]="cardBrand()">
+                      {{ cardBrand() }}
+                    </span>
+                  }
+                </div>
+              </div>
 
-        @if (paymentMethod() === 'card') {
-          <div class="card-form">
-            <div class="form-group full">
-              <label>Número de tarjeta</label>
-              <div class="card-input-wrapper">
+              <div class="form-group full">
+                <label>Titular de la tarjeta</label>
                 <input
                   type="text"
-                  [value]="cardNumber()"
-                  (input)="onCardNumberInput($event)"
-                  placeholder="1234 5678 9012 3456"
-                  inputmode="numeric"
-                />
-                @if (cardBrand()) {
-                  <span class="card-brand" [attr.data-brand]="cardBrand()">
-                    {{ cardBrand() }}
-                  </span>
-                }
-              </div>
-            </div>
-
-            <div class="form-group full">
-              <label>Titular de la tarjeta</label>
-              <input
-                type="text"
-                [value]="cardName()"
-                (input)="cardName.set($any($event.target).value)"
-                placeholder="Como aparece en la tarjeta"
-              />
-            </div>
-
-            <div class="form-row">
-              <div class="form-group">
-                <label>Vencimiento</label>
-                <input
-                  type="text"
-                  [value]="cardExpiry()"
-                  (input)="onExpiryInput($event)"
-                  placeholder="MM/AA"
-                  inputmode="numeric"
+                  [value]="cardName()"
+                  (input)="cardName.set($any($event.target).value)"
+                  placeholder="Como aparece en la tarjeta"
                 />
               </div>
-              <div class="form-group">
-                <label>CVV</label>
-                <input
-                  type="password"
-                  [value]="cardCvc()"
-                  (input)="onCvcInput($event)"
-                  placeholder="•••"
-                  inputmode="numeric"
-                />
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Vencimiento</label>
+                  <input
+                    type="text"
+                    [value]="cardExpiry()"
+                    (input)="onExpiryInput($event)"
+                    placeholder="MM/AA"
+                    inputmode="numeric"
+                  />
+                </div>
+                <div class="form-group">
+                  <label>CVV</label>
+                  <input
+                    type="password"
+                    [value]="cardCvc()"
+                    (input)="onCvcInput($event)"
+                    placeholder="•••"
+                    inputmode="numeric"
+                  />
+                </div>
               </div>
             </div>
-          </div>
-        }
-
-        @if (paymentMethod() === 'yape') {
-          <div class="alt-method-info">
-            <i class="bi bi-qr-code"></i>
-            <p>
-              Escanea el QR con tu app Yape o Plin después de confirmar la inscripción.
-            </p>
-          </div>
-        }
-
-        <div class="security-note">
-          <i class="bi bi-shield-lock"></i>
-          <span>
-            Pago cifrado con SSL 256-bit. No almacenamos los datos de tu tarjeta.
-            Procesado por <strong>Stripe / Mercado Pago</strong>.
-          </span>
-        </div>
-      </div>
-
-      <!-- Columna derecha: resumen sticky -->
-      <aside class="order-summary">
-        <h3>Resumen del pedido</h3>
-
-        @if (selectedEvent(); as ev) {
-          <div class="summary-event">
-            <h4>{{ ev.title }}</h4>
-            <p>
-              <i class="bi bi-calendar3"></i>
-              {{ formatDate(ev.date) }}
-            </p>
-            <p>
-              <i class="bi bi-geo-alt"></i>
-              {{ ev.location }}, {{ ev.country }}
-            </p>
-          </div>
-        }
-
-        @if (selectedTicket(); as tk) {
-          <div class="summary-line">
-            <span>{{ tk.name }} × {{ quantity() }}</span>
-            <span>{{ formatPrice(subtotal()) }}</span>
-          </div>
-        }
-
-        <div class="summary-line">
-          <span>Tasa de servicio (5%)</span>
-          <span>{{ formatPrice(serviceFee()) }}</span>
-        </div>
-
-        <div class="summary-total">
-          <span>Total</span>
-          <strong>{{ formatPrice(total()) }}</strong>
-        </div>
-
-        <button
-          type="button"
-          class="pay-btn"
-          [disabled]="!canProceed() || isProcessing()"
-          (click)="processPayment()"
-        >
-          @if (isProcessing()) {
-            <i class="bi bi-arrow-repeat spin"></i>
-            <span>Procesando pago...</span>
-          } @else {
-            <i class="bi bi-lock-fill"></i>
-            <span>Pagar {{ formatPrice(total()) }}</span>
           }
-        </button>
 
-        <div class="payment-badges">
-          <i class="bi bi-credit-card"></i>
-          <i class="bi bi-shield-check"></i>
-          <i class="bi bi-apple"></i>
+          @if (paymentMethod() === 'yape') {
+            <div class="alt-method-info">
+              <i class="bi bi-qr-code"></i>
+              <p>Escanea el QR con tu app Yape o Plin después de confirmar la inscripción.</p>
+            </div>
+          }
+
+          <div class="security-note">
+            <i class="bi bi-shield-lock"></i>
+            <span>
+              Pago cifrado con SSL 256-bit. No almacenamos los datos de tu tarjeta. Procesado por
+              <strong>Stripe / Mercado Pago</strong>.
+            </span>
+          </div>
         </div>
-      </aside>
 
+        <!-- Columna derecha: resumen sticky -->
+        <aside class="order-summary">
+          <h3>Resumen del pedido</h3>
+
+          @if (selectedEvent(); as ev) {
+            <div class="summary-event">
+              <h4>{{ ev.title }}</h4>
+              <p>
+                <i class="bi bi-calendar3"></i>
+                {{ formatDate(ev.date) }}
+              </p>
+              <p>
+                <i class="bi bi-geo-alt"></i>
+                {{ ev.location }}, {{ ev.country }}
+              </p>
+            </div>
+          }
+
+          @if (selectedTicket(); as tk) {
+            <div class="summary-line">
+              <span>{{ tk.name }} × {{ quantity() }}</span>
+              <span>{{ formatPrice(subtotal()) }}</span>
+            </div>
+          }
+
+          <div class="summary-line">
+            <span>Tasa de servicio (5%)</span>
+            <span>{{ formatPrice(serviceFee()) }}</span>
+          </div>
+
+          <div class="summary-total">
+            <span>Total</span>
+            <strong>{{ formatPrice(total()) }}</strong>
+          </div>
+
+          <button
+            type="button"
+            class="pay-btn"
+            [disabled]="!canProceed() || isProcessing()"
+            (click)="processPayment()"
+          >
+            @if (isProcessing()) {
+              <i class="bi bi-arrow-repeat spin"></i>
+              <span>Procesando pago...</span>
+            } @else {
+              <i class="bi bi-lock-fill"></i>
+              <span>Pagar {{ formatPrice(total()) }}</span>
+            }
+          </button>
+
+          <div class="payment-badges">
+            <i class="bi bi-credit-card"></i>
+            <i class="bi bi-shield-check"></i>
+            <i class="bi bi-apple"></i>
+          </div>
+        </aside>
+      </div>
     </div>
-  </div>
-}
+  }
 
   <!-- =====================================================
        PASO 5 — CONFIRMACIÓN
@@ -487,34 +480,28 @@
   }
 
   <!-- ===== NAVEGACIÓN DEL WIZARD ===== -->
-@if (currentStep() >= 1 && currentStep() < 5) {
-  <div class="container wizard-nav">
+  @if (currentStep() >= 1 && currentStep() < 5) {
+    <div class="container wizard-nav">
+      @if (currentStep() > 1) {
+        <button type="button" class="nav-btn nav-btn--back" (click)="backStep()">
+          <i class="bi bi-arrow-left"></i>
+          <span>Anterior</span>
+        </button>
+      }
 
-    @if (currentStep() > 1) {
-      <button
-        type="button"
-        class="nav-btn nav-btn--back"
-        (click)="backStep()"
-      >
-        <i class="bi bi-arrow-left"></i>
-        <span>Anterior</span>
-      </button>
-    }
-
-    @if (currentStep() < 4) {
-      <button
-        type="button"
-        class="nav-btn nav-btn--next"
-        [disabled]="!canProceed()"
-        (click)="nextStep()"
-      >
-        <span>Continuar</span>
-        <i class="bi bi-arrow-right"></i>
-      </button>
-    }
-
-  </div>
-}
+      @if (currentStep() < 4) {
+        <button
+          type="button"
+          class="nav-btn nav-btn--next"
+          [disabled]="!canProceed()"
+          (click)="nextStep()"
+        >
+          <span>Continuar</span>
+          <i class="bi bi-arrow-right"></i>
+        </button>
+      }
+    </div>
+  }
 
   @if (errorMessage()) {
     <div class="container">
@@ -530,9 +517,9 @@
     <div class="container no-print">
       <app-share-buttons
         shareTitle="Me inscribí en {{ selectedEvent()?.title }} - EMMA Perú"
-        [shareUrl]="currentUrl">
+        [shareUrl]="currentUrl"
+      >
       </app-share-buttons>
     </div>
   }
-
 </section>

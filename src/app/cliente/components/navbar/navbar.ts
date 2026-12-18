@@ -1,5 +1,8 @@
 import { Component, signal } from '@angular/core';
-import { RouterLink, RouterLinkActive } from '@angular/router';
+import { Router, RouterLink, RouterLinkActive } from '@angular/router';
+import { AuthService } from '../../../auth/services/auth.service';
+import { ToastrService } from '@openng/ngx-toastr';
+import Swal from 'sweetalert2';
 
 interface MenuItem {
   label: string;
@@ -42,6 +45,13 @@ export class Navbar {
     { label: 'Sección de miembros', route: '/members' },
   ];
 
+  constructor(
+    public auth: AuthService,
+    private router: Router,
+    private toastr: ToastrService
+  ) {}
+
+
   toggleMobileMenu() {
     this.mobileMenuOpen.update((val) => !val);
   }
@@ -53,5 +63,25 @@ export class Navbar {
   closeMenus() {
     this.mobileMenuOpen.set(false);
     this.activeDropdown.set(null);
+  }
+
+  logout() {
+    Swal.fire({
+      title: '¿Cerrar sesión?',
+      text: 'Tendrás que iniciar sesión nuevamente para acceder a tu cuenta.',
+      icon: 'question',
+      showCancelButton: true,
+      confirmButtonText: 'Sí, salir',
+      cancelButtonText: 'Cancelar',
+      confirmButtonColor: '#0067a5',
+      cancelButtonColor: '#71717a',
+    }).then((result) => {
+      if (result.isConfirmed) {
+        this.auth.logout();
+        this.toastr.info('Sesión cerrada correctamente', 'Hasta pronto');
+        this.router.navigate(['/']);
+        this.closeMenus();
+      }
+    });
   }
 }

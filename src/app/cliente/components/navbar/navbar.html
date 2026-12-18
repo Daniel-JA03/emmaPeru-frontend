@@ -9,11 +9,7 @@
     @for (item of menuItems; track item.label) {
       <li class="nav-item" [class.has-dropdown]="item.children">
         @if (!item.children) {
-          <a
-            [routerLink]="item.route"
-            routerLinkActive="active"
-            (click)="closeMenus()"
-          >
+          <a [routerLink]="item.route" routerLinkActive="active" (click)="closeMenus()">
             {{ item.label }}
           </a>
         } @else {
@@ -25,7 +21,13 @@
           >
             <span>{{ item.label }}</span>
             <svg class="arrow-icon" width="12" height="12" viewBox="0 0 12 12" fill="none">
-              <path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path
+                d="M2.5 4.5L6 8L9.5 4.5"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
             </svg>
           </button>
 
@@ -41,5 +43,30 @@
         }
       </li>
     }
+
+    <!-- ===== BOTÓN DE AUTENTICACIÓN (CIRCULAR) ===== -->
+    <li class="nav-item auth-actions">
+      @if (auth.isLoggedIn()) {
+        <button
+          type="button"
+          class="btn-auth btn-logout"
+          (click)="logout()"
+          [title]="'Cerrar sesión (' + auth.getUsername() + ')'"
+          aria-label="Cerrar sesión"
+        >
+          <i class="bi bi-box-arrow-right"></i>
+        </button>
+      } @else {
+        <a
+          routerLink="/login"
+          class="btn-auth btn-login"
+          (click)="closeMenus()"
+          title="Iniciar sesión"
+          aria-label="Iniciar sesión"
+        >
+          <i class="bi bi-person-fill"></i>
+        </a>
+      }
+    </li>
   </ul>
 </nav>

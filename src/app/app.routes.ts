@@ -18,6 +18,7 @@ import { Calendar } from './cliente/pages/competition/calendar/calendar';
 import { Resultlists } from './cliente/pages/competition/resultlists/resultlists';
 import { Eventreports } from './cliente/pages/competition/eventreports/eventreports';
 import { Inscription } from './cliente/pages/competition/inscription/inscription';
+import { Login } from './auth/login/login';
 
 export const routes: Routes = [
   {
@@ -28,6 +29,12 @@ export const routes: Routes = [
       // INICIO
       // ==========================================
       { path: '', component: Home },
+
+
+      // ==========================================
+      // LOGIN
+      // ==========================================
+      { path: 'login', component: Login },
 
       // ==========================================
       // ACERCA DE EMMAPERU
@@ -58,19 +65,6 @@ export const routes: Routes = [
       // ==========================================
       // PATROCINADORES
       // ==========================================
-      { path: 'sponsors', component: Sponsors },
-
-      // ==========================================
-      // PENDIENTES POR REGISTRAR (Noticias / Miembros)
-      // ==========================================
-      // { path: 'news', ... },
-      // { path: 'members', ... },
-      {
-        path: 'competition',
-        children: [
-          { path: 'inscription', component: Inscription }
-        ]
-      },
 
       { path: 'sponsors', component: Sponsors }
       

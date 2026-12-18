@@ -3,9 +3,14 @@ import { Routes } from '@angular/router';
 // Layout Principal
 import { ClienteLayout } from './cliente/layout/cliente-layout/cliente-layout';
 
+// Auth
+import { Login } from './auth/login/login';
+
 // Páginas Principales
 import { Home } from './cliente/pages/home/home';
+import { News } from './cliente/pages/news/news';
 import { Sponsors } from './cliente/pages/sponsors/sponsors';
+import { Members } from './cliente/pages/members/members';
 
 // Sección: Acerca de EMMA Perú
 import { AboutUs } from './cliente/pages/about/about-us/about-us';
@@ -18,7 +23,6 @@ import { Calendar } from './cliente/pages/competition/calendar/calendar';
 import { Resultlists } from './cliente/pages/competition/resultlists/resultlists';
 import { Eventreports } from './cliente/pages/competition/eventreports/eventreports';
 import { Inscription } from './cliente/pages/competition/inscription/inscription';
-import { Login } from './auth/login/login';
 
 export const routes: Routes = [
   {
@@ -30,9 +34,8 @@ export const routes: Routes = [
       // ==========================================
       { path: '', component: Home },
 
-
       // ==========================================
-      // LOGIN
+      // LOGIN / AUTH
       // ==========================================
       { path: 'login', component: Login },
 
@@ -63,11 +66,19 @@ export const routes: Routes = [
       },
 
       // ==========================================
+      // NOTICIAS
+      // ==========================================
+      { path: 'news', component: News },
+
+      // ==========================================
       // PATROCINADORES
       // ==========================================
+      { path: 'sponsors', component: Sponsors },
 
-      { path: 'sponsors', component: Sponsors }
-      
+      // ==========================================
+      // SECCIÓN DE MIEMBROS
+      // ==========================================
+      { path: 'members', component: Members },
     ],
   },
 ];

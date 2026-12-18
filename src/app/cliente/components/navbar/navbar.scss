@@ -99,6 +99,9 @@ $emma-red: #d91b24;
 
   }
 
+
+
+
   @media (min-width: 992px) {
     .has-dropdown:hover .dropdown-menu {
       display: flex;
@@ -170,6 +173,100 @@ $emma-red: #d91b24;
 
       &.show {
         display: flex;
+      }
+    }
+  }
+}
+
+
+/* ===== BOTÓN DE AUTENTICACIÓN (EN EL FLUJO DEL MENÚ) ===== */
+.auth-actions {
+  /* 👈 vuelve al flujo normal del <ul>; ya NO es absolute */
+  position: relative;
+  margin-left: auto;        /* 👈 empuja el botón al extremo derecho del menú */
+
+  .btn-auth {
+    width: 48px;
+    height: 48px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    font-size: 1.4rem;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+    flex-shrink: 0;         /* 👈 que nunca se encoja al hacer espacio al menú */
+
+    i {
+      line-height: 1;
+      color: #ffffff;
+      transition: transform 0.22s ease;
+    }
+  }
+
+  /* Botón INICIAR SESIÓN (persona) */
+  .btn-login {
+    background: linear-gradient(135deg, #0067a5 0%, #38bdf8 100%);
+    color: #ffffff;
+    border-color: rgba(56, 189, 248, 0.55);
+    box-shadow: 0 4px 14px rgba(0, 103, 165, 0.4);
+
+    &:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 22px rgba(0, 103, 165, 0.55);
+      border-color: #ffffff;
+
+      i {
+        transform: scale(1.12);
+      }
+    }
+
+    &:active {
+      transform: translateY(-1px);
+    }
+  }
+
+  /* Botón CERRAR SESIÓN (salida) */
+  .btn-logout {
+    background: linear-gradient(135deg, #b91c1c 0%, #f87171 100%);
+    color: #ffffff;
+    border-color: rgba(248, 113, 113, 0.55);
+    box-shadow: 0 4px 14px rgba(185, 28, 28, 0.4);
+
+    &:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 22px rgba(185, 28, 28, 0.55);
+      border-color: #ffffff;
+
+      i {
+        transform: scale(1.12);
+      }
+    }
+
+    &:active {
+      transform: translateY(-1px);
+    }
+  }
+}
+
+/* ===== RESPONSIVE: MÓVIL ===== */
+@media (max-width: 991px) {
+  .nav-links.open .auth-actions {
+    margin-left: 0;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+
+    .btn-auth {
+      width: 100%;
+      height: 48px;
+      border-radius: 10px;
+      font-size: 1.25rem;
+
+      &:hover {
+        transform: translateY(-2px);
       }
     }
   }

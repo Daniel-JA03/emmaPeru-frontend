@@ -3,9 +3,17 @@
    ESTILOS GLOBALES - EMMA PERÚ
    ===================================================== */
 
+// =====================================================
+// * IMPORTACIONES
+// =====================================================
+
 @use 'bootstrap-icons/font/bootstrap-icons' as *;
 
-/* ===== CONFIGURACIÓN GENERAL ===== */
+@import '@openng/ngx-toastr/toastr';
+
+// =====================================================
+// * CONFIGURACIÓN GENERAL
+// =====================================================
 
 * {
   box-sizing: border-box;
@@ -17,6 +25,20 @@ body {
   background-color: #f2f2f2;
   color: #18181b;
   font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+#toast-container {
+  font-family: 'Montserrat', sans-serif !important;
+  z-index: 9999 !important;
+}
+
+
+/* Personalización global de SweetAlert2 */
+.swal2-popup {
+  font-family: 'Montserrat', sans-serif !important;
+  border-radius: 20px !important;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.2) !important;
+  border: 1px solid #e0e0e0 !important;
 }
 
 

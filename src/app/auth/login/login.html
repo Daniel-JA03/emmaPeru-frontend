@@ -1,0 +1,161 @@
+<section class="auth-page">
+
+  <!-- ===== HEADER ===== -->
+  <div class="container">
+    <header class="auth-header">
+      <div class="header-left">
+        <span class="section-tag">{{ fromCheckout() ? 'INSCRIPCIÓN' : 'ACCESO' }}</span>
+        <h1>{{ fromCheckout() ? 'Identifícate para continuar' : 'Inicia sesión en EMMA' }}</h1>
+        <p class="header-subtitle">
+          @if (fromCheckout()) {
+            Inicia sesión o crea una cuenta EMMA para gestionar tus inscripciones.
+          } @else {
+            Accede a tu cuenta para gestionar tus inscripciones, credenciales y eventos favoritos.
+          }
+        </p>
+      </div>
+
+      @if (fromCheckout()) {
+        <div class="header-progress">
+          <span class="progress-step">PASO 3 DE 6</span>
+          <div class="progress-bar">
+            <div class="progress-fill" style="width: 50%"></div>
+          </div>
+        </div>
+      }
+    </header>
+  </div>
+
+  <!-- ===== CARD ===== -->
+  <div class="container">
+    <div class="auth-card">
+
+      <div class="card-title">
+        <h2>Bienvenido a EMMA</h2>
+        <p>Ingresa a tu cuenta para continuar.</p>
+      </div>
+
+      <form class="auth-form" (ngSubmit)="login()" novalidate>
+
+        <!-- Correo -->
+        <div class="form-group" [class.invalid]="touched() && !emailValid()">
+          <label for="email">Correo electrónico</label>
+          <div class="input-wrapper">
+            <i class="bi bi-envelope input-icon"></i>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              autocomplete="email"
+              placeholder="correo@ejemplo.com"
+              [value]="email()"
+              (input)="email.set($any($event.target).value)"
+              [disabled]="isLocked()"
+            />
+          </div>
+          @if (touched() && !emailValid()) {
+            <span class="field-error">
+              <i class="bi bi-exclamation-circle"></i>
+              Ingresa un correo válido.
+            </span>
+          }
+        </div>
+
+        <!-- Contraseña -->
+        <div class="form-group" [class.invalid]="touched() && !passwordValid()">
+          <div class="label-row">
+            <label for="password">Contraseña</label>
+            <button type="button" class="link-forgot" (click)="forgotPassword()">
+              ¿Olvidaste tu contraseña?
+            </button>
+          </div>
+          <div class="input-wrapper">
+            <i class="bi bi-lock input-icon"></i>
+            <input
+              [type]="showPassword() ? 'text' : 'password'"
+              id="password"
+              name="password"
+              autocomplete="current-password"
+              placeholder="••••••••"
+              [value]="password()"
+              (input)="password.set($any($event.target).value)"
+              [disabled]="isLocked()"
+            />
+            <button
+              type="button"
+              class="toggle-pass"
+              (click)="togglePassword()"
+              [attr.aria-label]="showPassword() ? 'Ocultar contraseña' : 'Mostrar contraseña'"
+            >
+              <i class="bi" [class]="showPassword() ? 'bi-eye-slash' : 'bi-eye'"></i>
+            </button>
+          </div>
+          @if (touched() && !passwordValid()) {
+            <span class="field-error">
+              <i class="bi bi-exclamation-circle"></i>
+              Mínimo 6 caracteres.
+            </span>
+          }
+        </div>
+
+        <!-- Recordarme -->
+        <label class="checkbox-row">
+          <input
+            type="checkbox"
+            [checked]="rememberMe()"
+            (change)="rememberMe.set($any($event.target).checked)"
+            [disabled]="isLocked()"
+          />
+          <span>Recordarme en este dispositivo</span>
+        </label>
+
+        <!-- Error general (solo validaciones de formulario, no de backend) -->
+        @if (errorMessage()) {
+          <div class="form-alert error">
+            <i class="bi bi-x-circle-fill"></i>
+            <span>{{ errorMessage() }}</span>
+          </div>
+        }
+
+        <!-- Submit -->
+        <button
+          type="submit"
+          class="btn-primary"
+          [disabled]="isLoading() || isLocked()"
+        >
+          @if (isLocked()) {
+            <i class="bi bi-lock-fill"></i>
+            <span>Bloqueado ({{ lockSeconds() }}s)</span>
+          } @else if (isLoading()) {
+            <i class="bi bi-arrow-repeat spin"></i>
+            <span>Verificando...</span>
+          } @else {
+            <i class="bi bi-box-arrow-in-right"></i>
+            <span>Iniciar sesión</span>
+          }
+        </button>
+      </form>
+
+      <!-- Separador -->
+      <div class="divider"><span>¿No tienes una cuenta?</span></div>
+
+      <!-- Crear cuenta -->
+      <button type="button" class="btn-outline" (click)="goToRegister()" [disabled]="isLocked()">
+        <i class="bi bi-person-plus"></i>
+        <span>Crear cuenta EMMA</span>
+      </button>
+
+    </div>
+  </div>
+
+  <!-- ===== VOLVER (SOLO modo wizard) ===== -->
+  @if (fromCheckout()) {
+    <div class="container">
+      <button type="button" class="back-link" (click)="goBack()">
+        <i class="bi bi-arrow-left"></i>
+        <span>Volver a la selección de entradas</span>
+      </button>
+    </div>
+  }
+
+</section>

@@ -1,0 +1,442 @@
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 1rem;
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.modal-content {
+  background: #14151a;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  width: 100%;
+  max-width: 600px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 1.75rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+
+  h2 {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #f8fafc;
+    margin: 0;
+  }
+
+  .modal-close {
+    background: rgba(255, 255, 255, 0.05);
+    border: none;
+    color: #a1a1aa;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.2rem;
+    transition: all 0.2s ease;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: #f8fafc;
+    }
+  }
+}
+
+/* ===== RESUMEN DEL EVENTO ===== */
+.event-summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1.25rem 1.75rem;
+  background: rgba(0, 103, 165, 0.1);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+
+  .summary-event-info {
+    flex: 1;
+
+    h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #f8fafc;
+      margin: 0 0 8px;
+    }
+
+    p {
+      font-size: 0.82rem;
+      color: #a1a1aa;
+      margin: 4px 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+
+      i {
+        color: #38bdf8;
+      }
+    }
+  }
+
+  .summary-price {
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+
+    .price-label {
+      font-size: 0.72rem;
+      color: #71717a;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    .price-value {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #38bdf8;
+      margin: 4px 0;
+    }
+
+    .price-note {
+      font-size: 0.7rem;
+      color: #71717a;
+    }
+  }
+}
+
+/* ===== FORMULARIO ===== */
+.checkout-form,
+.payment-section {
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  label {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #a1a1aa;
+  }
+
+  input, select {
+    padding: 11px 14px;
+    background: #18181b;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    color: #f8fafc;
+    font-size: 0.92rem;
+    font-family: inherit;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+    &:focus {
+      outline: none;
+      border-color: #38bdf8;
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
+    }
+
+    &::placeholder {
+      color: #52525b;
+    }
+  }
+
+  select {
+    cursor: pointer;
+  }
+}
+
+.checkbox-group {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.85rem;
+  color: #a1a1aa;
+  cursor: pointer;
+
+  input[type="checkbox"] {
+    margin-top: 3px;
+    accent-color: #0067a5;
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+  }
+
+  a {
+    color: #38bdf8;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+.error-message {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  background: rgba(184, 50, 50, 0.15);
+  border: 1px solid rgba(184, 50, 50, 0.3);
+  border-radius: 8px;
+  color: #fca5a5;
+  font-size: 0.88rem;
+
+  i {
+    font-size: 1.1rem;
+  }
+}
+
+/* ===== MÉTODOS DE PAGO ===== */
+.payment-methods {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+
+  .method-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 16px 12px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    color: #a1a1aa;
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    i {
+      font-size: 1.5rem;
+    }
+
+    span {
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    &:hover {
+      background: rgba(0, 103, 165, 0.15);
+      border-color: #38bdf8;
+      color: #f8fafc;
+    }
+
+    &.active {
+      background: rgba(0, 103, 165, 0.25);
+      border-color: #38bdf8;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(0, 103, 165, 0.3);
+    }
+  }
+}
+
+.card-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1rem;
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.qr-payment {
+  .qr-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    background: #ffffff;
+    border-radius: 10px;
+    color: #18181b;
+    text-align: center;
+
+    i {
+      font-size: 4rem;
+      color: #0067a5;
+      margin-bottom: 1rem;
+    }
+
+    p {
+      margin: 4px 0;
+      font-size: 0.95rem;
+    }
+
+    .qr-note {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #0067a5;
+      margin-top: 8px;
+    }
+  }
+}
+
+/* ===== BOTONES ===== */
+.modal-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.btn-secondary {
+  padding: 12px 20px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  color: #a1a1aa;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: #f8fafc;
+  }
+}
+
+.btn-primary {
+  padding: 12px 24px;
+  background: linear-gradient(135deg, #0067a5 0%, #38bdf8 100%);
+  border: none;
+  border-radius: 8px;
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 12px rgba(0, 103, 165, 0.35);
+
+  &:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(56, 189, 248, 0.45);
+  }
+
+  &:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+  }
+
+  &.btn-pay {
+    flex: 1;
+    justify-content: center;
+  }
+}
+
+/* ===== ÉXITO ===== */
+.success-section {
+  padding: 3rem 1.75rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+
+  .success-icon {
+    i {
+      font-size: 4rem;
+      color: #86efac;
+      animation: scaleIn 0.4s ease;
+    }
+  }
+
+  @keyframes scaleIn {
+    from { transform: scale(0); }
+    to { transform: scale(1); }
+  }
+
+  h3 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #f8fafc;
+    margin: 0;
+  }
+
+  p {
+    font-size: 0.95rem;
+    color: #a1a1aa;
+    line-height: 1.6;
+    margin: 0;
+
+    strong {
+      color: #38bdf8;
+    }
+  }
+
+  .success-note {
+    background: rgba(0, 103, 165, 0.15);
+    padding: 12px 20px;
+    border-radius: 8px;
+    border: 1px solid rgba(56, 189, 248, 0.2);
+    margin-top: 8px;
+  }
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 576px) {
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .event-summary {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .summary-price {
+    text-align: left;
+    align-items: flex-start;
+  }
+
+  .payment-methods {
+    grid-template-columns: 1fr;
+  }
+
+  .modal-actions {
+    flex-direction: column-reverse;
+  }
+
+  .btn-primary, .btn-secondary {
+    width: 100%;
+    justify-content: center;
+  }
+}

@@ -1,0 +1,192 @@
+<div class="modal-overlay" (click)="closeModal()">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+
+    <!-- ===== HEADER ===== -->
+    <div class="modal-header">
+      <h2>{{ step() === 'form' ? 'Datos del participante' : step() === 'payment' ? 'Método de pago' : '¡Inscripción exitosa!' }}</h2>
+      <button class="modal-close" (click)="closeModal()" aria-label="Cerrar">
+        <i class="bi bi-x-lg"></i>
+      </button>
+    </div>
+
+    <!-- ===== RESUMEN DEL EVENTO ===== -->
+    <div class="event-summary">
+      <div class="summary-event-info">
+        <h3>{{ event.title }}</h3>
+        <p><i class="bi bi-calendar3"></i> {{ event.date | date:'dd MMM yyyy' }}</p>
+        <p><i class="bi bi-geo-alt"></i> {{ event.location }}, {{ event.country }}</p>
+      </div>
+      <div class="summary-price">
+        <span class="price-label">Total a pagar</span>
+        <span class="price-value">{{ formattedTotal }}</span>
+        <span class="price-note">IGV incluido</span>
+      </div>
+    </div>
+
+    <!-- ===== PASO 1: FORMULARIO ===== -->
+    @if (step() === 'form') {
+      <div class="checkout-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fullName">Nombre completo *</label>
+            <input type="text" id="fullName" [(ngModel)]="form().fullName" placeholder="Como aparece en tu DNI" />
+          </div>
+          <div class="form-group">
+            <label for="dni">DNI / Documento *</label>
+            <input type="text" id="dni" [(ngModel)]="form().dni" placeholder="12345678" maxlength="12" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="email">Correo electrónico *</label>
+            <input type="email" id="email" [(ngModel)]="form().email" placeholder="tu@email.com" />
+          </div>
+          <div class="form-group">
+            <label for="phone">Teléfono *</label>
+            <input type="tel" id="phone" [(ngModel)]="form().phone" placeholder="+51 999 999 999" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="category">Categoría de inscripción</label>
+          <select id="category" [(ngModel)]="form().category">
+            <option value="General">General - {{ formattedPrice }}</option>
+            <option value="VIP">VIP - {{ formattedPrice }} + Beneficios</option>
+            <option value="Estudiante">Estudiante - 20% descuento</option>
+          </select>
+        </div>
+
+        <label class="checkbox-group">
+          <input type="checkbox" [(ngModel)]="form().acceptTerms" />
+          <span>Acepto los <a href="/terminos">términos y condiciones</a> y la <a href="/privacidad">política de privacidad</a>.</span>
+        </label>
+
+        @if (errorMessage()) {
+          <div class="error-message">
+            <i class="bi bi-exclamation-circle-fill"></i>
+            {{ errorMessage() }}
+          </div>
+        }
+
+        <div class="modal-actions">
+          <button class="btn-secondary" (click)="closeModal()">Cancelar</button>
+          <button class="btn-primary" (click)="goToPayment()">
+            Continuar al pago
+            <i class="bi bi-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+    }
+
+    <!-- ===== PASO 2: MÉTODO DE PAGO ===== -->
+    @if (step() === 'payment') {
+      <div class="payment-section">
+        <div class="payment-methods">
+          <button
+            class="method-card"
+            [class.active]="paymentMethod() === 'card'"
+            (click)="selectPayment('card')"
+          >
+            <i class="bi bi-credit-card-2-front-fill"></i>
+            <span>Tarjeta</span>
+          </button>
+          <button
+            class="method-card"
+            [class.active]="paymentMethod() === 'yape'"
+            (click)="selectPayment('yape')"
+          >
+            <i class="bi bi-phone-fill"></i>
+            <span>Yape</span>
+          </button>
+          <button
+            class="method-card"
+            [class.active]="paymentMethod() === 'plin'"
+            (click)="selectPayment('plin')"
+          >
+            <i class="bi bi-phone-fill"></i>
+            <span>Plin</span>
+          </button>
+        </div>
+
+        @if (paymentMethod() === 'card') {
+          <div class="card-form">
+            <div class="form-group">
+              <label>Número de tarjeta</label>
+              <input type="text" placeholder="1234 5678 9012 3456" maxlength="19" />
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Fecha de expiración</label>
+                <input type="text" placeholder="MM/AA" maxlength="5" />
+              </div>
+              <div class="form-group">
+                <label>CVV</label>
+                <input type="text" placeholder="123" maxlength="4" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Nombre en la tarjeta</label>
+              <input type="text" placeholder="Como aparece en la tarjeta" />
+            </div>
+          </div>
+        }
+
+        @if (paymentMethod() === 'yape' || paymentMethod() === 'plin') {
+          <div class="qr-payment">
+            <div class="qr-placeholder">
+              <i class="bi bi-qr-code-scan"></i>
+              <p>Escanea el código QR con tu app de {{ paymentMethod() | titlecase }}</p>
+              <p class="qr-note">Monto: {{ formattedTotal }}</p>
+            </div>
+          </div>
+        }
+
+        @if (errorMessage()) {
+          <div class="error-message">
+            <i class="bi bi-exclamation-circle-fill"></i>
+            {{ errorMessage() }}
+          </div>
+        }
+
+        <div class="modal-actions">
+          <button class="btn-secondary" (click)="goBack()">
+            <i class="bi bi-arrow-left"></i>
+            Volver
+          </button>
+          <button class="btn-primary btn-pay" (click)="processPayment()" [disabled]="isProcessing()">
+            @if (isProcessing()) {
+              <i class="bi bi-hourglass-split"></i>
+              <span>Procesando...</span>
+            } @else {
+              <i class="bi bi-lock-fill"></i>
+              <span>Pagar {{ formattedTotal }}</span>
+            }
+          </button>
+        </div>
+      </div>
+    }
+
+    <!-- ===== PASO 3: ÉXITO ===== -->
+    @if (step() === 'success') {
+      <div class="success-section">
+        <div class="success-icon">
+          <i class="bi bi-check-circle-fill"></i>
+        </div>
+        <h3>¡Inscripción confirmada!</h3>
+        <p>
+          Hemos enviado los detalles de tu inscripción a
+          <strong>{{ form().email }}</strong>.
+        </p>
+        <p class="success-note">
+          Código de inscripción: <strong>#EMMA-{{ event.id }}-{{ form().dni }}</strong>
+        </p>
+        <button class="btn-primary" (click)="closeModal()">
+          <i class="bi bi-house-door-fill"></i>
+          Volver al inicio
+        </button>
+      </div>
+    }
+
+  </div>
+</div>

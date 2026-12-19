@@ -1,0 +1,143 @@
+<section class="news-page">
+  <!-- ==========================================
+       HERO / ENCABEZADO DE SECCIÓN
+       ========================================== -->
+  <header class="news-hero">
+    <div class="container">
+      <span class="section-badge">ACTUALIDAD Y COMUNICADOS</span>
+      <h1>Noticias <span class="highlight">EMMA Perú</span></h1>
+      <p class="subtitle">
+        Mantente al día con los comunicados oficiales, novedades del reglamento internacional,
+        convocatorias de eventos y notas técnicas de nuestra comunidad.
+      </p>
+    </div>
+  </header>
+
+  <!-- ==========================================
+       FILTROS Y LISTADO DE NOTICIAS
+       ========================================== -->
+  <section class="news-content-section">
+    <div class="container">
+      <!-- Barra de filtros y búsqueda -->
+      <div class="news-toolbar">
+        <div class="category-pills">
+          @for (cat of categories; track cat) {
+            <button
+              type="button"
+              class="pill-btn"
+              [class.active]="selectedCategory() === cat"
+              (click)="selectCategory(cat)"
+            >
+              {{ cat === 'all' ? 'Todas las noticias' : cat }}
+            </button>
+          }
+        </div>
+
+        <div class="search-box">
+          <i class="bi bi-search"></i>
+          <input
+            type="text"
+            placeholder="Buscar noticia..."
+            [value]="searchQuery()"
+            (input)="onSearch($any($event.target).value)"
+          />
+        </div>
+      </div>
+
+      <!-- Cuadrícula de artículos -->
+      @if (filteredArticles().length > 0) {
+        <div class="news-grid">
+          @for (article of filteredArticles(); track article.id) {
+            <article class="news-article-card" [class.is-featured]="article.featured">
+              <div class="article-media" (click)="openArticle(article)">
+                <img [src]="article.image" [alt]="article.title" loading="lazy" />
+                <span class="category-badge">{{ article.category }}</span>
+              </div>
+
+              <div class="article-body">
+                <div class="article-meta">
+                  <span><i class="bi bi-calendar3"></i> {{ article.date }}</span>
+                  <span class="emerald-sep">|</span>
+                  <span><i class="bi bi-clock"></i> {{ article.readTime }}</span>
+                </div>
+
+                <h2 (click)="openArticle(article)">{{ article.title }}</h2>
+                <p class="article-excerpt">{{ article.excerpt }}</p>
+
+                <div class="article-footer">
+                  <button type="button" class="btn-read-more" (click)="openArticle(article)">
+                    <span>Leer nota completa</span>
+                    <i class="bi bi-arrow-right"></i>
+                  </button>
+                </div>
+              </div>
+            </article>
+          }
+        </div>
+      } @else {
+        <div class="empty-state">
+          <i class="bi bi-newspaper"></i>
+          <h3>No se encontraron noticias</h3>
+          <p>Intenta con otro término de búsqueda o selecciona otra categoría.</p>
+          <button
+            type="button"
+            class="pill-btn active"
+            (click)="selectCategory('all'); onSearch('')"
+          >
+            Ver todas las noticias
+          </button>
+        </div>
+      }
+    </div>
+  </section>
+
+  <!-- ==========================================
+       MODAL DE LECTURA DE NOTICIA COMPLETA
+       ========================================== -->
+  @if (selectedArticle(); as article) {
+    <div class="article-modal-backdrop" (click)="closeArticle()">
+      <article class="article-modal" (click)="$event.stopPropagation()">
+        <button
+          type="button"
+          class="modal-close"
+          (click)="closeArticle()"
+          aria-label="Cerrar noticia"
+        >
+          <i class="bi bi-x-lg"></i>
+        </button>
+
+        <div class="modal-banner">
+          <img [src]="article.image" [alt]="article.title" />
+          <div class="modal-banner-overlay">
+            <span class="category-badge">{{ article.category }}</span>
+            <h2>{{ article.title }}</h2>
+            <div class="modal-meta">
+              <span><i class="bi bi-calendar3"></i> {{ article.date }}</span>
+              <span><i class="bi bi-clock"></i> {{ article.readTime }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-body">
+          <div class="modal-paragraphs">
+            @for (paragraph of article.content; track paragraph) {
+              <p>{{ paragraph }}</p>
+            }
+          </div>
+
+          <div class="modal-footer">
+            @if (article.relatedRoute; as link) {
+              <a [routerLink]="link.route" class="btn-emerald" (click)="closeArticle()">
+                <span>{{ link.label }}</span>
+                <i class="bi bi-arrow-right"></i>
+              </a>
+            }
+            <button type="button" class="btn-close-footer" (click)="closeArticle()">
+              Cerrar
+            </button>
+          </div>
+        </div>
+      </article>
+    </div>
+  }
+</section>

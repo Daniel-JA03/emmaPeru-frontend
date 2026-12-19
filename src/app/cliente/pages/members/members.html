@@ -1,0 +1,192 @@
+<section class="members-page">
+  <!-- ==========================================
+       HERO / ENCABEZADO DE SECCIÓN
+       ========================================== -->
+  <header class="members-hero">
+    <div class="container">
+      <span class="section-badge">COMUNIDAD OFICIAL</span>
+      <h1>Sección de <span class="highlight">Miembros</span></h1>
+      <p class="subtitle">
+        Conoce la red oficial de talleres instaladores certificados, jueces acreditados y
+        competidores activos que impulsan el estándar internacional de <strong>EMMA Perú</strong>.
+      </p>
+    </div>
+  </header>
+
+  <!-- ==========================================
+       TIPOS DE MEMBRESÍA
+       ========================================== -->
+  <section class="tiers-section">
+    <div class="container">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">AFILIACIÓN TEMPORADA 2026–2027</span>
+          <h2>Modalidades de <span class="highlight">Membresía</span></h2>
+        </div>
+        <p class="heading-note">
+          Forma parte de la estructura oficial del Car Audio competitivo en el Perú con respaldo internacional.
+        </p>
+      </div>
+
+      <div class="tiers-grid">
+        @for (tier of tiers; track tier.id) {
+          <article class="tier-card" [class.is-featured]="tier.featured">
+            <span class="tier-code">{{ tier.code }}</span>
+            <h3>{{ tier.title }}</h3>
+            <p class="tier-subtitle">{{ tier.subtitle }}</p>
+
+            <ul class="benefits-list">
+              @for (benefit of tier.benefits; track benefit) {
+                <li>
+                  <i class="bi bi-check2-circle"></i>
+                  <span>{{ benefit }}</span>
+                </li>
+              }
+            </ul>
+
+            <a routerLink="/about/contacto" class="btn-tier-cta">
+              <span>Solicitar información</span>
+              <i class="bi bi-arrow-right"></i>
+            </a>
+          </article>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       DIRECTORIO OFICIAL DE MIEMBROS
+       ========================================== -->
+  <section class="directory-section">
+    <div class="container">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">RED VERIFICADA</span>
+          <h2>Directorio Oficial <span class="highlight">EMMA Perú</span></h2>
+        </div>
+      </div>
+
+      <!-- Filtros y búsqueda -->
+      <div class="directory-toolbar">
+        <div class="filter-group">
+          <span class="filter-label">Perfil:</span>
+          <div class="filter-pills">
+            @for (role of roles; track role) {
+              <button
+                type="button"
+                class="pill-btn"
+                [class.active]="selectedRole() === role"
+                (click)="setRole(role)"
+              >
+                {{ role === 'all' ? 'Todos' : role }}
+              </button>
+            }
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <span class="filter-label">Ciudad:</span>
+          <div class="filter-pills">
+            @for (city of cities(); track city) {
+              <button
+                type="button"
+                class="pill-btn"
+                [class.active]="selectedCity() === city"
+                (click)="setCity(city)"
+              >
+                {{ city === 'all' ? 'Todas' : city }}
+              </button>
+            }
+          </div>
+        </div>
+
+        <div class="search-box">
+          <i class="bi bi-search"></i>
+          <input
+            type="text"
+            placeholder="Buscar taller, juez o código..."
+            [value]="searchQuery()"
+            (input)="onSearch($any($event.target).value)"
+          />
+        </div>
+      </div>
+
+      <!-- Tarjetas del directorio -->
+      @if (filteredMembers().length > 0) {
+        <div class="members-grid">
+          @for (member of filteredMembers(); track member.id) {
+            <article class="member-card">
+              <div class="member-top">
+                <span
+                  class="role-badge"
+                  [class.role-workshop]="member.role === 'Taller Certificado'"
+                  [class.role-judge]="member.role === 'Juez Oficial'"
+                  [class.role-competitor]="member.role === 'Competidor'"
+                >
+                  {{ member.role }}
+                </span>
+
+                @if (member.verified) {
+                  <span class="verified-tag" title="Miembro verificado EMMA Perú">
+                    <i class="bi bi-patch-check-fill"></i>
+                    <span>{{ member.badgeCode }}</span>
+                  </span>
+                }
+              </div>
+
+              <h3>{{ member.name }}</h3>
+              <p class="member-specialty">{{ member.specialty }}</p>
+
+              <div class="member-footer">
+                <span><i class="bi bi-geo-alt-fill"></i> {{ member.city }}</span>
+                <span><i class="bi bi-award"></i> Miembro desde {{ member.memberSince }}</span>
+              </div>
+            </article>
+          }
+        </div>
+      } @else {
+        <div class="empty-state">
+          <i class="bi bi-people"></i>
+          <h3>No se encontraron miembros con esos filtros</h3>
+          <p>Prueba seleccionando otra ciudad, perfil o limpiando el buscador.</p>
+          <button
+            type="button"
+            class="pill-btn active"
+            (click)="setRole('all'); setCity('all'); onSearch('')"
+          >
+            Mostrar todo el directorio
+          </button>
+        </div>
+      }
+    </div>
+  </section>
+
+  <!-- ==========================================
+       CTA FINAL DE AFILIACIÓN
+       ========================================== -->
+  <section class="members-cta-section">
+    <div class="container">
+      <div class="cta-box">
+        <div class="cta-content">
+          <span class="eyebrow">ÚNETE A LA RED OFICIAL</span>
+          <h2>¿Tienes un taller de Car Audio o deseas acreditarte?</h2>
+          <p>
+            Contáctanos para registrar tu taller en el directorio oficial o recibir información sobre
+            las próximas jornadas de certificación de jueces.
+          </p>
+        </div>
+
+        <div class="cta-actions">
+          <a routerLink="/competition/inscription" class="btn-secondary-outline">
+            <i class="bi bi-pencil-square"></i>
+            <span>Inscribir vehículo</span>
+          </a>
+          <a routerLink="/about/contacto" class="btn-primary-emerald">
+            <i class="bi bi-envelope-check"></i>
+            <span>Solicitar afiliación</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</section>
